@@ -940,6 +940,11 @@ const random: BlockBuildersWithoutIdAndDefaults = {
 		description: "Why? No idea, but you have it so be happy. or else. PS great for smoothing, somehow",
 	},
 
+	racingsteeringwheel: {
+		displayName: "Racing Steering Wheel",
+		description: "Turn Left to go right",
+	},
+
 	maxwell: {
 		displayName: "Maxwell",
 		description: "No Idea what this does, it made my game laggier",
