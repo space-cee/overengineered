@@ -228,7 +228,10 @@ export class SlotDatabase {
 		}
 		if (external.version === undefined) return { ok: false, error: "NoVersion" };
 
-		if (stored !== undefined && !Objects.deepEquals(BlocksSerializer.objectToJson(stored), BlocksSerializer.objectToJson(external))) {
+		if (
+			stored !== undefined &&
+			!Objects.deepEquals(BlocksSerializer.objectToJson(stored), BlocksSerializer.objectToJson(external))
+		) {
 			return { ok: false, error: "NotSynced" };
 		}
 
