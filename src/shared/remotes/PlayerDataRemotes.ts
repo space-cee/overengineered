@@ -26,6 +26,7 @@ export type PlayerDataStorageRemotesPlayer = {
 	readonly updateSettings: C2SRemoteEvent<PlayerUpdateSettingsRequest>;
 	readonly updateData: C2SRemoteEvent<PlayerUpdateDataRequest>;
 	readonly fetchData: C2S2CRemoteFunction<undefined, Response<PlayerDataResponse>>;
+	readonly selectStudioSlotSource: C2S2CRemoteFunction<boolean, FetchSlotsResponse>;
 };
 export type PlayerDataStorageRemotes = {
 	readonly building: PlayerDataStorageRemotesBuilding;
@@ -48,6 +49,7 @@ export namespace PlayerDataRemotes {
 			updateSettings: new C2SRemoteEvent(get("player_updsettings", "RemoteEvent")),
 			updateData: new C2SRemoteEvent(get("player_upddata", "RemoteEvent")),
 			fetchData: new C2S2CRemoteFunction(get("player_fetchdata", "RemoteFunction")),
+			selectStudioSlotSource: new C2S2CRemoteFunction(get("player_studioSlotSource", "RemoteFunction")),
 		}));
 	}
 	export function createBuilding(folder: Instance): PlayerDataStorageRemotesBuilding {

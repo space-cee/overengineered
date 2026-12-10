@@ -43,9 +43,15 @@ export class ServerSlotRequestController extends Component {
 			slotRemotes.loadFromHistory.subscribe((p, arg) => loader.loadSlotFromHistory(this, arg));
 		});
 
-		slotRemotes.load.subscribe((p, arg) => this.loadSlot(arg));
-		slotRemotes.save.subscribe((p, arg) => this.saveSlot(p, arg));
-		slotRemotes.delete.subscribe((p, arg) => this.deleteSlot(arg));
+		slotRemotes.load.subscribe((_player, arg) =>
+			this.players.withStudioSlotSource(this.playerId, () => this.loadSlot(arg)),
+		);
+		slotRemotes.save.subscribe((player, arg) =>
+			this.players.withStudioSlotSource(this.playerId, () => this.saveSlot(player, arg)),
+		);
+		slotRemotes.delete.subscribe((_player, arg) =>
+			this.players.withStudioSlotSource(this.playerId, () => this.deleteSlot(arg)),
+		);
 	}
 
 	private saveSlot(player: Player, request: PlayerSaveSlotRequest): SaveSlotResponse {
@@ -63,6 +69,7 @@ export class ServerSlotRequestController extends Component {
 		const isAdmin = PlayerRank.isDev(player) || PlayerRank.isMod(player);
 		const adminOverride = isAdmin && player.UserId !== this.playerId;
 		const useExternal = request.external && (PlayerRank.isDev(player) || adminOverride);
+		const useSpaceCee = this.players.getStudioSlotSource(this.playerId) ?? request.useSpaceCee;
 		if (!request.save && !currentMeta.any((c) => c.index === request.index)) {
 			// new slot creation
 
@@ -81,7 +88,7 @@ export class ServerSlotRequestController extends Component {
 							index: request.index,
 							blocks: BlocksSerializer.objectToJson(blocks),
 						},
-						request.useSpaceCee,
+						useSpaceCee,
 						isAdmin,
 					);
 					if ("error" in result) externalError = result.error;
@@ -104,7 +111,7 @@ export class ServerSlotRequestController extends Component {
 				});
 			},
 			useExternal && externalError === undefined,
-			request.useSpaceCee,
+			useSpaceCee,
 			adminOverride,
 			isAdmin,
 		);
@@ -128,20 +135,24 @@ export class ServerSlotRequestController extends Component {
 	}
 
 	private loadSlot({ index, useSpaceCee }: PlayerLoadSlotRequest): LoadSlotResponse {
-		return this.forceLoadSlot(this.playerId, index, useSpaceCee);
+		return this.forceLoadSlot(this.playerId, index, this.players.getStudioSlotSource(this.playerId) ?? useSpaceCee);
 	}
 	private forceLoadSlot(userid: number, index: number, useSpaceCee = false): LoadSlotResponse {
 		const start = os.clock();
-		let blocks = this.slots.getBlocks(userid, index);
+		let blocks = this.slots.getBlocksForLoad(userid, index);
+		if (blocks === undefined) {
+			const [ok, external] = pcall(() => ExternalDatabase.GetSave([userid, index], useSpaceCee));
+			if (!ok || external === undefined) {
+				return {
+					success: false,
+					message: `Couldn't load the slot from ${useSpaceCee ? "Space-Cee" : "Rookie"}.`,
+				};
+			}
+			blocks = external;
+		}
 
 		this.blocks.deleteOperation.execute("all");
-		if (blocks.blocks.size() === 0) {
-			const external = ExternalDatabase.GetSave([userid, index], useSpaceCee);
-			if (!external) return { success: false, message: "External database failed to retrieve the slot" };
-			if (external?.blocks.size() === 0) return { success: true, isEmpty: true };
-
-			blocks = external!;
-		}
+		if (blocks.blocks.size() === 0) return { success: true, isEmpty: true };
 
 		$log(`Loading ${userid}'s slot ${index}`);
 		const dblocks = BlocksSerializer.deserializeFromObject(blocks, this.blocks, this.blockList);

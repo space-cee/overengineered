@@ -1,4 +1,5 @@
 import { Players } from "@rbxts/services";
+import { InMemoryDatabaseBackend } from "engine/server/backend/InMemoryDatabaseBackend";
 import { Db } from "engine/server/Database";
 import { isNotAdmin_AutoBanned } from "server/BanAdminExploiter";
 import { useExternalDatabaseOnly } from "server/database/DatabaseConfig";
@@ -16,6 +17,7 @@ import type { LatestSerializedBlocks } from "shared/building/BlocksSerializer";
 export class SlotDatabase {
 	private readonly onlinePlayers = new Set<number>();
 	private readonly blocksdb;
+	private readonly studioBlocks = new InMemoryDatabaseBackend<LatestSerializedBlocks>();
 
 	constructor(
 		private readonly datastore: DatabaseBackend<
@@ -91,7 +93,8 @@ export class SlotDatabase {
 
 	private getMeta(userId: number) {
 		const playerData = this.players.get(userId);
-		const get = playerData?.slots;
+		const get = playerData.slots;
+		if (this.players.getStudioSlotSource(userId) !== undefined) return get ?? [];
 		if (this.notEmpty(get)) return get;
 		const external = ExternalDatabase.GetPlayer(userId, playerData?.settings?.useSpaceCee)?.slots;
 		if (this.notEmpty(external)) return external;
@@ -125,15 +128,33 @@ export class SlotDatabase {
 		return externalError;
 	}
 
-	getBlocks(userId: number, index: number): LatestSerializedBlocks {
+	private studioKeys(userId: number, index: number) {
+		const source = this.players.getStudioSlotSource(userId);
+		return source === undefined ? undefined : [userId, source, index];
+	}
+
+	private setStoredBlocks(userId: number, index: number, blocks: LatestSerializedBlocks) {
+		const keys = this.studioKeys(userId, index);
+		if (keys === undefined) this.blocksdb.set([userId, index], blocks);
+		else this.studioBlocks.SetAsync(blocks, keys);
+	}
+
+	getBlocksForLoad(userId: number, index: number): LatestSerializedBlocks | undefined {
 		this.ensureValidSlotIndex(userId, index);
-		return this.blocksdb.get([userId, index]);
+		const keys = this.studioKeys(userId, index);
+		if (keys !== undefined) return this.studioBlocks.GetAsync(keys);
+		const blocks = this.blocksdb.get([userId, index]);
+		return blocks.blocks.size() > 0 ? blocks : undefined;
+	}
+
+	getBlocks(userId: number, index: number): LatestSerializedBlocks {
+		return this.getBlocksForLoad(userId, index) ?? { version: BlocksSerializer.latestVersion, blocks: [] };
 	}
 	setBlocks(userId: number, index: number, blocks: LatestSerializedBlocks | undefined, adminOverride = false) {
 		this.ensureValidSlotIndex(userId, index, adminOverride);
 
 		blocks ??= { version: BlocksSerializer.latestVersion, blocks: [] };
-		this.blocksdb.set([userId, index], blocks);
+		this.setStoredBlocks(userId, index, blocks);
 
 		const meta = [...this.getMeta(userId)];
 		SlotsMeta.set(meta, {
@@ -147,7 +168,7 @@ export class SlotDatabase {
 	setBlocksFromAnotherSlot(userId: number, index: number, indexfrom: number) {
 		this.ensureValidSlotIndex(userId, index);
 		this.ensureValidSlotIndex(userId, indexfrom);
-		this.blocksdb.set([userId, index], this.getBlocks(userId, indexfrom));
+		this.setStoredBlocks(userId, index, this.getBlocks(userId, indexfrom));
 
 		const meta = [...this.getMeta(userId)];
 		SlotsMeta.set(meta, { ...SlotsMeta.get(meta, indexfrom), ...(SlotsMeta.getSpecialNoTest(index) ?? {}), index });
@@ -171,7 +192,9 @@ export class SlotDatabase {
 	delete(userId: number, index: number): void {
 		this.ensureValidSlotIndex(userId, index);
 
-		this.blocksdb.delete([userId, index]);
+		const keys = this.studioKeys(userId, index);
+		if (keys === undefined) this.blocksdb.delete([userId, index]);
+		else this.studioBlocks.RemoveAsync(keys);
 		this.updateMeta(userId, index, (meta) => SlotsMeta.withRemovedSlot(meta, index));
 	}
 }
