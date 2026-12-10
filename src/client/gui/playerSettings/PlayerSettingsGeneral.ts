@@ -30,7 +30,9 @@ export class PlayerSettingsGeneral extends ConfigControlList {
 
 			this.addToggle("space-cee database") //
 				.initToObjectPart(value, ["useSpaceCee"])
-				.setDescription("Use the space-cee database for external save/load operations");
+				.setDescription(
+					"Use Space-Cee for external saves and loads. In Studio, close Settings to refresh the slot list.",
+				);
 
 			this.event.subscribeObservable(
 				value,

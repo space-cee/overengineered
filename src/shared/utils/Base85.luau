@@ -1,5 +1,6 @@
 --!strict
 
+--Underengineered
 local Base85 = {}
 
 function Base85.Encode(buf: buffer): string

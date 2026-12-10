@@ -1,4 +1,5 @@
 import { Players } from "@rbxts/services";
+import { InMemoryDatabaseBackend } from "engine/server/backend/InMemoryDatabaseBackend";
 import { Db } from "engine/server/Database";
 import { Objects } from "engine/shared/fixes/Objects";
 import { isNotAdmin_AutoBanned } from "server/BanAdminExploiter";
@@ -13,6 +14,7 @@ import type { ExternalError } from "server/database/ExternalDatabase";
 import type { PlayerDatabase } from "server/database/PlayerDatabase";
 import type { LatestSerializedBlocks } from "shared/building/BlocksSerializer";
 
+//Underengineered
 export type ExportError = "NotExportable" | "StillSyncing" | "Unreachable" | "Empty" | "NoVersion" | "NotSynced";
 export type ExportRead =
 	| { ok: true; value: LatestSerializedBlocks }
@@ -23,6 +25,7 @@ export type ExportRead =
 export class SlotDatabase {
 	private readonly onlinePlayers = new Set<number>();
 	private readonly blocksdb;
+	private readonly studioBlocks = new InMemoryDatabaseBackend<LatestSerializedBlocks>();
 
 	constructor(
 		private readonly datastore: DatabaseBackend<
@@ -98,7 +101,8 @@ export class SlotDatabase {
 
 	private getMeta(userId: number) {
 		const playerData = this.players.get(userId);
-		const get = playerData?.slots;
+		const get = playerData.slots;
+		if (this.players.getStudioSlotSource(userId) !== undefined) return get ?? [];
 		if (this.notEmpty(get)) return get;
 		const external = ExternalDatabase.GetPlayer(userId, playerData?.settings?.useSpaceCee)?.slots;
 		if (this.notEmpty(external)) return external;
@@ -132,15 +136,33 @@ export class SlotDatabase {
 		return externalError;
 	}
 
-	getBlocks(userId: number, index: number): LatestSerializedBlocks {
+	private studioKeys(userId: number, index: number) {
+		const source = this.players.getStudioSlotSource(userId);
+		return source === undefined ? undefined : [userId, source, index];
+	}
+
+	private setStoredBlocks(userId: number, index: number, blocks: LatestSerializedBlocks) {
+		const keys = this.studioKeys(userId, index);
+		if (keys === undefined) this.blocksdb.set([userId, index], blocks);
+		else this.studioBlocks.SetAsync(blocks, keys);
+	}
+
+	getBlocksForLoad(userId: number, index: number): LatestSerializedBlocks | undefined {
 		this.ensureValidSlotIndex(userId, index);
-		return this.blocksdb.get([userId, index]);
+		const keys = this.studioKeys(userId, index);
+		if (keys !== undefined) return this.studioBlocks.GetAsync(keys);
+		const blocks = this.blocksdb.get([userId, index]);
+		return blocks.blocks.size() > 0 ? blocks : undefined;
+	}
+
+	getBlocks(userId: number, index: number): LatestSerializedBlocks {
+		return this.getBlocksForLoad(userId, index) ?? { version: BlocksSerializer.latestVersion, blocks: [] };
 	}
 	setBlocks(userId: number, index: number, blocks: LatestSerializedBlocks | undefined, adminOverride = false) {
 		this.ensureValidSlotIndex(userId, index, adminOverride);
 
 		blocks ??= { version: BlocksSerializer.latestVersion, blocks: [] };
-		this.blocksdb.set([userId, index], blocks);
+		this.setStoredBlocks(userId, index, blocks);
 
 		const meta = [...this.getMeta(userId)];
 		SlotsMeta.set(meta, {
@@ -154,7 +176,7 @@ export class SlotDatabase {
 	setBlocksFromAnotherSlot(userId: number, index: number, indexfrom: number) {
 		this.ensureValidSlotIndex(userId, index);
 		this.ensureValidSlotIndex(userId, indexfrom);
-		this.blocksdb.set([userId, index], this.getBlocks(userId, indexfrom));
+		this.setStoredBlocks(userId, index, this.getBlocks(userId, indexfrom));
 
 		const meta = [...this.getMeta(userId)];
 		SlotsMeta.set(meta, { ...SlotsMeta.get(meta, indexfrom), ...(SlotsMeta.getSpecialNoTest(index) ?? {}), index });
@@ -175,36 +197,40 @@ export class SlotDatabase {
 		const meta = metaUpdate(this.getMeta(userId));
 		return this.setMeta(userId, meta, external, useSpaceCee, debug);
 	}
+	//Underengineered
 	/**
 	 * The slot as the export system may use it, or why it can't be used.
 	 * Static mode takes the slot as it loads; reference mode needs the copy on this game's external db
 	 * (`useSpaceCee`, the url importers read) to match the stored slot.
 	 */
 	exportableBlocks(userId: number, index: number, ignoreGlobalDB: boolean = false): ExportRead {
-		this.ensureValidSlotIndex(userId, index);
-		const stored = this.getBlocks(userId, index);
+		let stored = this.getBlocksForLoad(userId, index);
+		if (stored?.blocks.size() === 0) return { ok: false, error: "Empty" };
 
-		if (ignoreGlobalDB) {
-			if (stored.blocks.size() > 0) return { ok: true, value: stored };
-
-			const useSpaceCee = this.players.get(userId)?.settings?.useSpaceCee;
-			const [ok, external] = pcall(() => ExternalDatabase.GetSave([userId, index], useSpaceCee));
-			if (!ok) return { ok: false, error: "Unreachable" };
-			if (external === undefined || external.blocks.size() === 0) return { ok: false, error: "Empty" };
-			return { ok: true, value: external };
+		const studioSource = this.players.getStudioSlotSource(userId);
+		if (ignoreGlobalDB || studioSource === false) {
+			if (stored === undefined) {
+				const useSpaceCee = studioSource ?? this.players.get(userId)?.settings?.useSpaceCee;
+				const [ok, external] = pcall(() => ExternalDatabase.GetSave([userId, index], useSpaceCee));
+				if (!ok) return { ok: false, error: "Unreachable" };
+				if (external === undefined || external.blocks.size() === 0) return { ok: false, error: "Empty" };
+				stored = external;
+			}
+			if (ignoreGlobalDB) return { ok: true, value: stored };
 		}
 
 		const [ok, external] = pcall(() => ExternalDatabase.GetSave([userId, index], true));
 		if (!ok) return { ok: false, error: "Unreachable" };
 
 		if (external === undefined || external.blocks.size() === 0) {
-			if (stored.blocks.size() > 0) return { ok: false, error: "LocalOnly", value: stored };
+			if (stored !== undefined) return { ok: false, error: "LocalOnly", value: stored };
 			return { ok: false, error: "Empty" };
 		}
 		if (external.version === undefined) return { ok: false, error: "NoVersion" };
 
-		const same = Objects.deepEquals(BlocksSerializer.objectToJson(stored), BlocksSerializer.objectToJson(external));
-		if (stored.blocks.size() > 0 && !same) return { ok: false, error: "NotSynced" };
+		if (stored !== undefined && !Objects.deepEquals(BlocksSerializer.objectToJson(stored), BlocksSerializer.objectToJson(external))) {
+			return { ok: false, error: "NotSynced" };
+		}
 
 		return { ok: true, value: external };
 	}
@@ -212,7 +238,9 @@ export class SlotDatabase {
 	delete(userId: number, index: number): void {
 		this.ensureValidSlotIndex(userId, index);
 
-		this.blocksdb.delete([userId, index]);
+		const keys = this.studioKeys(userId, index);
+		if (keys === undefined) this.blocksdb.delete([userId, index]);
+		else this.studioBlocks.RemoveAsync(keys);
 		this.updateMeta(userId, index, (meta) => SlotsMeta.withRemovedSlot(meta, index));
 	}
 }

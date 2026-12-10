@@ -61,6 +61,7 @@ export class ServerBuildingRequestController extends Component {
 		bplot: BuildingPlot,
 		blocks: readonly PlaceBlockRequest[],
 	): MultiBuildResponse {
+		//Underengineered
 		const refused = PlacementValidation.validatePlaceBatch(blocks, {
 			blockList: this.blockList,
 			playerId: this.playerId,
