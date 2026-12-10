@@ -51,6 +51,7 @@ declare global {
 		readonly externalError?: string;
 	}>;
 
+	//Underengineered
 	type ExportSlotResponse = Response<{
 		readonly data: string;
 	}>;

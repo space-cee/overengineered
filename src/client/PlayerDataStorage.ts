@@ -1,10 +1,11 @@
-import { HttpService } from "@rbxts/services";
+import { HttpService, Players, RunService } from "@rbxts/services";
 import { LoadingController } from "client/controller/LoadingController";
 import { LogControl } from "client/gui/static/LogControl";
 import { Observables } from "engine/shared/event/Observables";
 import { ObservableValue } from "engine/shared/event/ObservableValue";
 import { ArgsSignal } from "engine/shared/event/Signal";
 import { JSON } from "engine/shared/fixes/Json";
+import { Lock } from "engine/shared/fixes/Lock";
 import { Objects } from "engine/shared/fixes/Objects";
 import { Strings } from "engine/shared/fixes/String.propmacro";
 import { Colors } from "shared/Colors";
@@ -53,7 +54,10 @@ export class PlayerDataStorage {
 	}
 
 	private readonly _slotLoading = new ArgsSignal();
+	//Underengineered
 	adminTarget = false;
+	private readonly studioSourceLock = new Lock();
+	private studioUseSpaceCee: boolean | undefined;
 	readonly slotLoading = this._slotLoading.asReadonly();
 
 	private readonly _slotLoaded = new ArgsSignal();
@@ -73,6 +77,7 @@ export class PlayerDataStorage {
 		@inject private readonly playerRemotes: PlayerDataStorageRemotesPlayer,
 		@inject private readonly slotRemotes: PlayerDataStorageRemotesSlots,
 	) {
+		if (RunService.IsStudio() && Players.LocalPlayer.UserId > 0) this.studioUseSpaceCee = data.settings.useSpaceCee;
 		this._data = new ObservableValue(data);
 		this.data = this._data.asReadonly();
 
@@ -92,9 +97,42 @@ export class PlayerDataStorage {
 	}
 
 	async sendPlayerConfig(config: PartialThrough<PlayerConfig>) {
+		if (this.adminTarget || this.studioUseSpaceCee === undefined) {
+			this.applyPlayerConfig(config);
+			return;
+		}
+
+		this.studioSourceLock.execute(() => {
+			const source = config.useSpaceCee;
+			if (source === undefined || source === this.studioUseSpaceCee) {
+				this.applyPlayerConfig(config);
+				return;
+			}
+
+			const response = LoadingController.run(`Loading ${source ? "Space-Cee" : "Rookie"} slots`, () =>
+				this.playerRemotes.selectStudioSlotSource.send(source),
+			);
+			if (!response.success) {
+				LogControl.instance.addLine(response.message ?? "Couldn't switch slot databases.", Colors.red);
+				this.applyPlayerConfig({ ...config, useSpaceCee: this.studioUseSpaceCee });
+				return;
+			}
+
+			this.studioUseSpaceCee = source;
+			this.loadedSlot.set(undefined);
+			this._data.set({
+				...this.data.get(),
+				purchasedSlots: response.purchasedSlots,
+				slots: response.slots,
+				settings: Objects.deepCombine(this.data.get().settings, config),
+			});
+			this.playerRemotes.updateSettings.send(config);
+		});
+	}
+
+	private applyPlayerConfig(config: PartialThrough<PlayerConfig>) {
 		$log(`Updating player config: ${Strings.pretty(config)}`);
 		this.playerRemotes.updateSettings.send(config);
-
 		this._data.set({
 			...this.data.get(),
 			settings: Objects.deepCombine(this.data.get().settings, config),
@@ -159,6 +197,7 @@ export class PlayerDataStorage {
 
 		return response;
 	}
+	//Underengineered
 	exportPlayerSlot(req: PlayerExportSlotRequest) {
 		$log("Exporting slot " + req.slotIndex);
 

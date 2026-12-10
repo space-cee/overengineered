@@ -35,6 +35,7 @@ export class ConfirmPopup extends PartialControl<ConfirmPopupParts> {
 
 		this.parts.TextLabel1.Text = text;
 		this.parts.TextLabel2.Text = ps;
+		//Underengineered
 		this.confirmButton.addButtonAction(() => {
 			okFunc?.();
 			this.hideThenDestroy();

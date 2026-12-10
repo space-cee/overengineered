@@ -13,9 +13,19 @@ export class PlayerDataController extends Component {
 	) {
 		super();
 
-		this.event.subscribe(playerRemotes.updateSettings.invoked, (p, arg) => this.updateSetting(arg));
-		this.event.subscribe(playerRemotes.updateData.invoked, (p, arg) => this.updateData(arg));
+		this.event.subscribe(playerRemotes.updateSettings.invoked, (_player, arg) =>
+			this.players.withStudioSlotSource(this.playerId, () => this.updateSetting(arg)),
+		);
+		this.event.subscribe(playerRemotes.updateData.invoked, (_player, arg) =>
+			this.players.withStudioSlotSource(this.playerId, () => this.updateData(arg)),
+		);
 		playerRemotes.fetchData.subscribe(() => this.fetchSettings());
+		playerRemotes.selectStudioSlotSource.subscribe((player, useSpaceCee) => {
+			if (player.UserId !== this.playerId || !typeIs(useSpaceCee, "boolean")) {
+				return { success: false, message: "Invalid Studio slot source request." };
+			}
+			return this.players.selectStudioSlotSource(this.playerId, useSpaceCee);
+		});
 	}
 
 	private updateSetting(config: PlayerUpdateSettingsRequest): Response {
