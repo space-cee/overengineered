@@ -1,6 +1,7 @@
 import { Players } from "@rbxts/services";
 import { InMemoryDatabaseBackend } from "engine/server/backend/InMemoryDatabaseBackend";
 import { Db } from "engine/server/Database";
+import { Objects } from "engine/shared/fixes/Objects";
 import { isNotAdmin_AutoBanned } from "server/BanAdminExploiter";
 import { useExternalDatabaseOnly } from "server/database/DatabaseConfig";
 import { ExternalDatabase } from "server/database/ExternalDatabase";
@@ -12,6 +13,12 @@ import type { DatabaseBackend } from "engine/server/backend/DatabaseBackend";
 import type { ExternalError } from "server/database/ExternalDatabase";
 import type { PlayerDatabase } from "server/database/PlayerDatabase";
 import type { LatestSerializedBlocks } from "shared/building/BlocksSerializer";
+
+export type ExportError = "NotExportable" | "StillSyncing" | "Unreachable" | "Empty" | "NoVersion" | "NotSynced";
+export type ExportRead =
+	| { ok: true; value: LatestSerializedBlocks }
+	| { ok: false; error: "LocalOnly"; value: LatestSerializedBlocks }
+	| { ok: false; error: ExportError };
 
 @injectable
 export class SlotDatabase {
@@ -189,6 +196,43 @@ export class SlotDatabase {
 		const meta = metaUpdate(this.getMeta(userId));
 		return this.setMeta(userId, meta, external, useSpaceCee, debug);
 	}
+	/**
+	 * The slot as the export system may use it, or why it can't be used.
+	 * Static mode takes the slot as it loads; reference mode needs the copy on this game's external db
+	 * (`useSpaceCee`, the url importers read) to match the stored slot.
+	 */
+	exportableBlocks(userId: number, index: number, ignoreGlobalDB: boolean = false): ExportRead {
+		let stored = this.getBlocksForLoad(userId, index);
+		if (stored?.blocks.size() === 0) return { ok: false, error: "Empty" };
+
+		const studioSource = this.players.getStudioSlotSource(userId);
+		if (ignoreGlobalDB || studioSource === false) {
+			if (stored === undefined) {
+				const useSpaceCee = studioSource ?? this.players.get(userId)?.settings?.useSpaceCee;
+				const [ok, external] = pcall(() => ExternalDatabase.GetSave([userId, index], useSpaceCee));
+				if (!ok) return { ok: false, error: "Unreachable" };
+				if (external === undefined || external.blocks.size() === 0) return { ok: false, error: "Empty" };
+				stored = external;
+			}
+			if (ignoreGlobalDB) return { ok: true, value: stored };
+		}
+
+		const [ok, external] = pcall(() => ExternalDatabase.GetSave([userId, index], true));
+		if (!ok) return { ok: false, error: "Unreachable" };
+
+		if (external === undefined || external.blocks.size() === 0) {
+			if (stored !== undefined) return { ok: false, error: "LocalOnly", value: stored };
+			return { ok: false, error: "Empty" };
+		}
+		if (external.version === undefined) return { ok: false, error: "NoVersion" };
+
+		if (stored !== undefined && !Objects.deepEquals(BlocksSerializer.objectToJson(stored), BlocksSerializer.objectToJson(external))) {
+			return { ok: false, error: "NotSynced" };
+		}
+
+		return { ok: true, value: external };
+	}
+
 	delete(userId: number, index: number): void {
 		this.ensureValidSlotIndex(userId, index);
 

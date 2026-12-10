@@ -54,7 +54,7 @@ export class PlayerDataStorage {
 	}
 
 	private readonly _slotLoading = new ArgsSignal();
-	private adminTarget = false;
+	adminTarget = false;
 	private readonly studioSourceLock = new Lock();
 	private studioUseSpaceCee: boolean | undefined;
 	readonly slotLoading = this._slotLoading.asReadonly();
@@ -195,6 +195,31 @@ export class PlayerDataStorage {
 		}
 
 		return response;
+	}
+	exportPlayerSlot(req: PlayerExportSlotRequest) {
+		$log("Exporting slot " + req.slotIndex);
+
+		const response = this.slotRemotes.exportSlot.send(req);
+		if (!response.success) {
+			LogControl.instance.addLine(`Error while exporting: ${response.message}`, Colors.red);
+		}
+
+		return response;
+	}
+
+	importPlayerSlot(req: PlayerImportSlotExecuteRequest) {
+		$log("Importing a build");
+
+		return LoadingController.run("Importing build", () => {
+			const response = this.slotRemotes.importSlotExecute.send(req);
+			if (!response.success) return response;
+
+			this._slotLoading.Fire();
+			// the plot no longer holds the slot it came from
+			this.loadedSlot.set(undefined);
+
+			return response;
+		});
 	}
 
 	loadPlayerSlot(index: number, message?: string, useSpaceCee = false) {
