@@ -17,11 +17,38 @@ local module = { }
 module.colors = {
 	BLUE = "\27[34m",
 	YELLOW = "\27[33m",
+	RED = "\27[31m",
 	LIME = "\27[32m",
 	RESET = "\27[0m",
 }
 
 module.criticalErrors = {}
+
+local function escapeByte(character: string): string
+	return string.format("%%%02X", string.byte(character))
+end
+
+-- Folder exports retain instance names while using legal Windows path segments.
+function module.encodeAssetName(name: string): string
+	if name == "" then return "%00" end
+	local encoded = name:gsub('[%%~<>:"/\\|?*%c]', escapeByte)
+	encoded = encoded:gsub("[. ]+$", function(tail)
+		return (tail:gsub(".", escapeByte))
+	end)
+	local stem = (encoded:match("^[^.]+") or ""):upper()
+	if stem == "CON" or stem == "PRN" or stem == "AUX" or stem == "NUL" or stem:match("^COM[1-9]$") or stem:match("^LPT[1-9]$") then
+		encoded = escapeByte(encoded:sub(1, 1)) .. encoded:sub(2)
+	end
+	return encoded
+end
+
+function module.decodeAssetName(name: string): string
+	if name == "%00" then return "" end
+	return (name:gsub("%%(%x%x)", function(hex)
+		return string.char(tonumber(hex, 16))
+	end))
+end
+
 function module.log(message: string)
 	print(message .. module.colors.RESET)
 end

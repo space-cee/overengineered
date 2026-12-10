@@ -7,6 +7,7 @@
       <bool name="AllowThirdPartySales">false</bool>
       <BinaryString name="AttributesSerialize"></BinaryString>
       <token name="AuthorityMode">1</token>
+      <bool name="AutoSimulate">true</bool>
       <token name="AvatarUnificationMode">0</token>
       <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
       <token name="ClientAnimatorThrottling">2</token>
@@ -14,7 +15,12 @@
       <Ref name="CurrentCamera">null</Ref>
       <double name="DistributedGameTime">0</double>
       <token name="EnableSLIMAvatars">0</token>
+      <token name="ExpandedTerrain">0</token>
       <bool name="ExplicitAutoJoints">true</bool>
+      <Content name="ExplorerIconContent">
+        <null>
+        </null>
+      </Content>
       <bool name="FallHeightEnabled">true</bool>
       <float name="FallenPartsDestroyHeight">-50000</float>
       <token name="FluidForces">1</token>
@@ -24,12 +30,18 @@
         <Z>0</Z>
       </Vector3>
       <float name="Gravity">180</float>
+      <Vector3 name="GravityDirection">
+        <X>0</X>
+        <Y>-1</Y>
+        <Z>0</Z>
+      </Vector3>
       <token name="IKControlConstraintSupport">0</token>
-      <token name="ImprovedAnimationConstraint">0</token>
       <token name="ImprovedPhysicsReplication">0</token>
+      <token name="InputSinkEnabled">0</token>
       <token name="LayeredClothingCacheOptimizations">0</token>
       <token name="LevelOfDetail">0</token>
       <token name="LuauTypeCheckMode">0</token>
+      <token name="MapTVRemoteToGamepadKeycodes">0</token>
       <token name="MeshPartHeadsAndAccessories">0</token>
       <token name="MeshStreamingAndImprovedLods">0</token>
       <CoordinateFrame name="ModelMeshCFrame">
@@ -55,24 +67,32 @@
       <token name="ModelStreamingBehavior">0</token>
       <token name="ModelStreamingMode">0</token>
       <bool name="NeedsPivotMigration">false</bool>
+      <token name="NextGenerationPhysicsSolver">0</token>
       <token name="NextGenerationReplication">0</token>
+      <token name="ParticlesUseDynamicWind">0</token>
       <token name="PathfindingUseImprovedSearch">2</token>
-      <token name="PhysicsImprovedSleep">0</token>
       <token name="PhysicsSteppingMethod">1</token>
       <token name="PlayerCharacterDestroyBehavior">0</token>
       <token name="PlayerScriptsUseInputActionSystem">0</token>
-      <token name="PrimalPhysicsSolver">0</token>
+      <token name="PredictiveStreamingMode">0</token>
       <Ref name="PrimaryPart">null</Ref>
       <token name="RejectCharacterDeletions">0</token>
       <token name="RenderingCacheOptimizations">0</token>
-      <token name="ReplicateInstanceDestroySetting">0</token>
+      <token name="ReplicationFrequency">0</token>
+      <token name="ReplicationThroughput">0</token>
       <token name="Retargeting">2</token>
       <bool name="DefinesCapabilities">false</bool>
       <token name="SandboxedInstanceMode">1</token>
       <float name="ScaleFactor">1</float>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
       <token name="SignalBehavior2">3</token>
+      <float name="SimulationRate">1</float>
+      <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+      <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
       <int64 name="SourceAssetId">-1</int64>
       <token name="StreamOutBehavior">1</token>
+      <bool name="StreamingAdaptiveRadius">false</bool>
       <bool name="StreamingEnabled">false</bool>
       <token name="StreamingIntegrityMode">3</token>
       <int name="StreamingMinRadius">64</int>
@@ -84,6 +104,12 @@
       <token name="UseFixedSimulation">0</token>
       <token name="UseNewLuauTypeSolver">1</token>
       <token name="ValidateEnabledProximityPrompt">0</token>
+      <float name="Wind">0</float>
+      <Vector3 name="WindDirection">
+        <X>0</X>
+        <Y>0</Y>
+        <Z>0</Z>
+      </Vector3>
       <OptionalCoordinateFrame name="WorldPivotData">
         <CFrame>
           <X>0</X>

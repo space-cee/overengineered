@@ -40,6 +40,8 @@
       <string name="SandName">sandwavy</string>
       <bool name="DefinesCapabilities">false</bool>
       <string name="SandstoneName">Sandstone</string>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
       <string name="SlateName">Slate</string>
       <string name="SmoothPlasticName">SmoothPlastic</string>
       <string name="SnowName">Snow</string>
@@ -83,12 +85,14 @@
           <uri>rbxassetid://71430916431580</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">30</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://91344235324438</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://118011573173925</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="2">
@@ -126,12 +130,14 @@
           <uri>rbxassetid://90380637904673</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">30</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://71281692811971</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://94910970366392</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="3">
@@ -169,12 +175,14 @@
           </null>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">17</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://93113179672919</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://128220243741049</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="4">
@@ -212,12 +220,15 @@
           <uri>rbxassetid://77475850219169</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">10</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://82766647926669</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <null>
+          </null>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="5">
@@ -256,12 +267,14 @@
           </null>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">5</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://89974859847174</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://91639519779106</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="6">
@@ -298,12 +311,14 @@
           <uri>rbxassetid://108375410800292</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">10</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://107252541462747</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://86341394314122</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="7">
@@ -341,12 +356,14 @@
           <uri>rbxassetid://135872853816471</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">2.5</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://91622087305850</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://96013999603425</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="8">
@@ -383,12 +400,15 @@
           <uri>rbxassetid://120911685777710</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">35</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://113680020598496</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <null>
+          </null>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="9">
@@ -425,12 +445,14 @@
           <uri>rbxassetid://86275349875707</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">50</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://93611387283165</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://86264575086937</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="10">
@@ -468,12 +490,14 @@
           <uri>rbxassetid://132071009149940</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">10</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://103216526693802</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://131199930122890</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="11">
@@ -511,12 +535,14 @@
           <uri>rbxassetid://109078527208860</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">3.5</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://78220869710739</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://119747285775781</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="12">
@@ -555,12 +581,14 @@
           </null>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">3</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://124051328006759</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://80502099964707</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="13">
@@ -599,12 +627,14 @@
           </null>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">3</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://72116469512239</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://118972565790258</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="14">
@@ -641,12 +671,14 @@
           <uri>rbxassetid://110706567280740</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">10</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://111247082331127</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://119794697134799</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="15">
@@ -683,12 +715,14 @@
           <uri>rbxassetid://90670256858656</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">10</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://134192830741328</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://79858913402926</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="16">
@@ -725,12 +759,14 @@
           <uri>rbxassetid://80798381193510</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">10</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://113110519298688</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://71372768938613</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="17">
@@ -768,12 +804,14 @@
           <uri>rbxassetid://86839491073362</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">8</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://92868077181829</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://98523346966783</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="18">
@@ -811,12 +849,14 @@
           <uri>rbxassetid://91270241983406</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">3</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://104289385070494</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://115176625493023</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="19">
@@ -854,12 +894,14 @@
           <uri>rbxassetid://91270241983406</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">3</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://122305822467633</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://86368298047344</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="20">
@@ -897,12 +939,14 @@
           <uri>rbxassetid://135885841721604</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">3</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://114060952170471</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://120344826543540</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="21">
@@ -940,12 +984,14 @@
           <uri>rbxassetid://91270241983406</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">2</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://108692140939557</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://123604394140428</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="22">
@@ -983,12 +1029,14 @@
           </null>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">10</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://79930508700822</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://118172300148147</uri>
+        </Content>
       </Properties>
     </Item>
     <Item class="MaterialVariant" referent="23">
@@ -1033,12 +1081,327 @@
           <uri>rbxassetid://17127337383</uri>
         </Content>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <float name="StudsPerTile">25</float>
         <BinaryString name="Tags"></BinaryString>
-        <ContentId name="TexturePack">
-          <url>rbxassetid://76117794747025</url>
-        </ContentId>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://77161793683408</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MaterialVariant" referent="24">
+      <Properties>
+        <string name="Name">BurntConcrete</string>
+        <token name="AlphaMode">3</token>
+        <BinaryString name="AttributesSerialize"></BinaryString>
+        <token name="BaseMaterial">816</token>
+        <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ColorMapContent">
+          <uri>rbxassetid://73947391461223</uri>
+        </Content>
+        <PhysicalProperties name="CustomPhysicalProperties">
+          <CustomPhysics>false</CustomPhysics>
+        </PhysicalProperties>
+        <Content name="EmissiveMaskContent">
+          <null>
+          </null>
+        </Content>
+        <float name="EmissiveStrength">1</float>
+        <Color3 name="EmissiveTint">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <token name="MaterialPattern">0</token>
+        <Content name="MetalnessMapContent">
+          <null>
+          </null>
+        </Content>
+        <Content name="NormalMapContent">
+          <uri>rbxassetid://86859630302934</uri>
+        </Content>
+        <Content name="RoughnessMapContent">
+          <uri>rbxassetid://77475850219169</uri>
+        </Content>
+        <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
+        <float name="StudsPerTile">40</float>
+        <BinaryString name="Tags"></BinaryString>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://118335103621402</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MaterialVariant" referent="25">
+      <Properties>
+        <string name="Name">BurntConcrete1</string>
+        <token name="AlphaMode">3</token>
+        <BinaryString name="AttributesSerialize"></BinaryString>
+        <token name="BaseMaterial">816</token>
+        <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ColorMapContent">
+          <uri>rbxassetid://83099952033163</uri>
+        </Content>
+        <PhysicalProperties name="CustomPhysicalProperties">
+          <CustomPhysics>false</CustomPhysics>
+        </PhysicalProperties>
+        <Content name="EmissiveMaskContent">
+          <null>
+          </null>
+        </Content>
+        <float name="EmissiveStrength">1</float>
+        <Color3 name="EmissiveTint">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <token name="MaterialPattern">1</token>
+        <Content name="MetalnessMapContent">
+          <null>
+          </null>
+        </Content>
+        <Content name="NormalMapContent">
+          <uri>rbxassetid://85083399341848</uri>
+        </Content>
+        <Content name="RoughnessMapContent">
+          <uri>rbxassetid://77475850219169</uri>
+        </Content>
+        <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
+        <float name="StudsPerTile">40</float>
+        <BinaryString name="Tags"></BinaryString>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://104237618236491</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MaterialVariant" referent="26">
+      <Properties>
+        <string name="Name">BurntBricks</string>
+        <token name="AlphaMode">3</token>
+        <BinaryString name="AttributesSerialize"></BinaryString>
+        <token name="BaseMaterial">848</token>
+        <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ColorMapContent">
+          <uri>rbxassetid://88469113293503</uri>
+        </Content>
+        <PhysicalProperties name="CustomPhysicalProperties">
+          <CustomPhysics>false</CustomPhysics>
+        </PhysicalProperties>
+        <Content name="EmissiveMaskContent">
+          <null>
+          </null>
+        </Content>
+        <float name="EmissiveStrength">1</float>
+        <Color3 name="EmissiveTint">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <token name="MaterialPattern">1</token>
+        <Content name="MetalnessMapContent">
+          <null>
+          </null>
+        </Content>
+        <Content name="NormalMapContent">
+          <uri>rbxassetid://119614902242286</uri>
+        </Content>
+        <Content name="RoughnessMapContent">
+          <uri>rbxassetid://77475850219169</uri>
+        </Content>
+        <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
+        <float name="StudsPerTile">40</float>
+        <BinaryString name="Tags"></BinaryString>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://116519346107702</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MaterialVariant" referent="27">
+      <Properties>
+        <string name="Name">WornConcrete</string>
+        <token name="AlphaMode">3</token>
+        <BinaryString name="AttributesSerialize"></BinaryString>
+        <token name="BaseMaterial">816</token>
+        <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ColorMapContent">
+          <uri>rbxassetid://140671129639738</uri>
+        </Content>
+        <PhysicalProperties name="CustomPhysicalProperties">
+          <CustomPhysics>false</CustomPhysics>
+        </PhysicalProperties>
+        <Content name="EmissiveMaskContent">
+          <null>
+          </null>
+        </Content>
+        <float name="EmissiveStrength">1</float>
+        <Color3 name="EmissiveTint">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <token name="MaterialPattern">0</token>
+        <Content name="MetalnessMapContent">
+          <null>
+          </null>
+        </Content>
+        <Content name="NormalMapContent">
+          <uri>rbxassetid://86859630302934</uri>
+        </Content>
+        <Content name="RoughnessMapContent">
+          <uri>rbxassetid://77475850219169</uri>
+        </Content>
+        <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
+        <float name="StudsPerTile">20</float>
+        <BinaryString name="Tags"></BinaryString>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://93140952112779</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MaterialVariant" referent="28">
+      <Properties>
+        <string name="Name">WornConcrete2</string>
+        <token name="AlphaMode">3</token>
+        <BinaryString name="AttributesSerialize"></BinaryString>
+        <token name="BaseMaterial">816</token>
+        <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ColorMapContent">
+          <uri>rbxassetid://71601310344739</uri>
+        </Content>
+        <PhysicalProperties name="CustomPhysicalProperties">
+          <CustomPhysics>false</CustomPhysics>
+        </PhysicalProperties>
+        <Content name="EmissiveMaskContent">
+          <null>
+          </null>
+        </Content>
+        <float name="EmissiveStrength">1</float>
+        <Color3 name="EmissiveTint">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <token name="MaterialPattern">1</token>
+        <Content name="MetalnessMapContent">
+          <null>
+          </null>
+        </Content>
+        <Content name="NormalMapContent">
+          <uri>rbxassetid://77887808721157</uri>
+        </Content>
+        <Content name="RoughnessMapContent">
+          <uri>rbxassetid://77475850219169</uri>
+        </Content>
+        <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
+        <float name="StudsPerTile">20</float>
+        <BinaryString name="Tags"></BinaryString>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://114814133357466</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MaterialVariant" referent="29">
+      <Properties>
+        <string name="Name">SpaceshipMetal2</string>
+        <token name="AlphaMode">3</token>
+        <BinaryString name="AttributesSerialize"></BinaryString>
+        <token name="BaseMaterial">1088</token>
+        <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ColorMapContent">
+          <uri>rbxassetid://123889052860620</uri>
+        </Content>
+        <PhysicalProperties name="CustomPhysicalProperties">
+          <CustomPhysics>false</CustomPhysics>
+        </PhysicalProperties>
+        <Content name="EmissiveMaskContent">
+          <null>
+          </null>
+        </Content>
+        <float name="EmissiveStrength">1</float>
+        <Color3 name="EmissiveTint">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <token name="MaterialPattern">0</token>
+        <Content name="MetalnessMapContent">
+          <uri>rbxassetid://78809870400585</uri>
+        </Content>
+        <Content name="NormalMapContent">
+          <uri>rbxassetid://70478155609215</uri>
+        </Content>
+        <Content name="RoughnessMapContent">
+          <uri>rbxassetid://108375410800292</uri>
+        </Content>
+        <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
+        <float name="StudsPerTile">50</float>
+        <BinaryString name="Tags"></BinaryString>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://88872216743709</uri>
+        </Content>
+      </Properties>
+    </Item>
+    <Item class="MaterialVariant" referent="30">
+      <Properties>
+        <string name="Name">SpaceshipMetal</string>
+        <token name="AlphaMode">3</token>
+        <BinaryString name="AttributesSerialize"></BinaryString>
+        <token name="BaseMaterial">1088</token>
+        <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ColorMapContent">
+          <uri>rbxassetid://80387985031344</uri>
+        </Content>
+        <PhysicalProperties name="CustomPhysicalProperties">
+          <CustomPhysics>false</CustomPhysics>
+        </PhysicalProperties>
+        <Content name="EmissiveMaskContent">
+          <null>
+          </null>
+        </Content>
+        <float name="EmissiveStrength">1</float>
+        <Color3 name="EmissiveTint">
+          <R>1</R>
+          <G>1</G>
+          <B>1</B>
+        </Color3>
+        <token name="MaterialPattern">0</token>
+        <Content name="MetalnessMapContent">
+          <uri>rbxassetid://78809870400585</uri>
+        </Content>
+        <Content name="NormalMapContent">
+          <uri>rbxassetid://121544624575794</uri>
+        </Content>
+        <Content name="RoughnessMapContent">
+          <uri>rbxassetid://108375410800292</uri>
+        </Content>
+        <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
+        <float name="StudsPerTile">100</float>
+        <BinaryString name="Tags"></BinaryString>
+        <Content name="TexturePackContent">
+          <uri>rbxassetid://89926379373635</uri>
+        </Content>
       </Properties>
     </Item>
   </Item>

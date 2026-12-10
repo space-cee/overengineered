@@ -4,7 +4,18 @@
       <string name="Name">TerrainModels</string>
       <BinaryString name="AttributesSerialize"></BinaryString>
       <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+      <Content name="ExplorerIconContent">
+        <null>
+        </null>
+      </Content>
+      <Color3 name="IconTint">
+        <R>0</R>
+        <G>0</G>
+        <B>0</B>
+      </Color3>
       <bool name="DefinesCapabilities">false</bool>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
       <int64 name="SourceAssetId">-1</int64>
       <BinaryString name="Tags"></BinaryString>
     </Properties>
@@ -13,6 +24,10 @@
         <string name="Name">Flower2</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ExplorerIconContent">
+          <null>
+          </null>
+        </Content>
         <token name="LevelOfDetail">0</token>
         <CoordinateFrame name="ModelMeshCFrame">
           <X>50.715916</X>
@@ -39,6 +54,10 @@
         <Ref name="PrimaryPart">2</Ref>
         <bool name="DefinesCapabilities">false</bool>
         <float name="ScaleFactor">1</float>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+        <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <int64 name="SourceAssetId">5595217537</int64>
         <BinaryString name="Tags"></BinaryString>
         <OptionalCoordinateFrame name="WorldPivotData">
@@ -145,6 +164,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>9.983829</X>
             <Y>5.675294</Y>
@@ -219,11 +240,14 @@
               <uri>rbxassetid://5164022409</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436930525</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://6436930525</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -328,6 +352,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>5.6067343</X>
             <Y>5.186937</Y>
@@ -403,11 +429,14 @@
               <uri>rbxassetid://5164022664</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436890795</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://133946286301335</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -417,6 +446,10 @@
         <string name="Name">Flower1</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ExplorerIconContent">
+          <null>
+          </null>
+        </Content>
         <token name="LevelOfDetail">0</token>
         <CoordinateFrame name="ModelMeshCFrame">
           <X>155.35065</X>
@@ -443,6 +476,10 @@
         <Ref name="PrimaryPart">7</Ref>
         <bool name="DefinesCapabilities">false</bool>
         <float name="ScaleFactor">1</float>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+        <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
         <OptionalCoordinateFrame name="WorldPivotData">
@@ -549,6 +586,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>3.4784157</X>
             <Y>2.591687</Y>
@@ -624,11 +663,14 @@
               <uri>rbxassetid://5197149518</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436915502</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://89467383533165</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -638,6 +680,10 @@
         <string name="Name">Fern</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ExplorerIconContent">
+          <null>
+          </null>
+        </Content>
         <token name="LevelOfDetail">0</token>
         <CoordinateFrame name="ModelMeshCFrame">
           <X>202.29211</X>
@@ -664,6 +710,10 @@
         <Ref name="PrimaryPart">null</Ref>
         <bool name="DefinesCapabilities">false</bool>
         <float name="ScaleFactor">1</float>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+        <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <int64 name="SourceAssetId">5595157524</int64>
         <BinaryString name="Tags"></BinaryString>
         <OptionalCoordinateFrame name="WorldPivotData">
@@ -784,6 +834,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>23.647982</X>
             <Y>14.66329</Y>
@@ -858,11 +910,14 @@
               <uri>rbxassetid://5548170334</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436892435</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://6436892435</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -872,6 +927,10 @@
         <string name="Name">Boulder</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ExplorerIconContent">
+          <null>
+          </null>
+        </Content>
         <token name="LevelOfDetail">0</token>
         <CoordinateFrame name="ModelMeshCFrame">
           <X>0</X>
@@ -898,6 +957,10 @@
         <Ref name="PrimaryPart">13</Ref>
         <bool name="DefinesCapabilities">false</bool>
         <float name="ScaleFactor">1</float>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+        <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <int64 name="SourceAssetId">5595161942</int64>
         <BinaryString name="Tags"></BinaryString>
         <OptionalCoordinateFrame name="WorldPivotData">
@@ -1004,6 +1067,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>37.829166</X>
             <Y>58.40793</Y>
@@ -1077,11 +1142,14 @@
               <uri>rbxassetid://5127579824</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436949073</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://6436949073</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -1091,6 +1159,10 @@
         <string name="Name">Tree2</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ExplorerIconContent">
+          <null>
+          </null>
+        </Content>
         <token name="LevelOfDetail">0</token>
         <CoordinateFrame name="ModelMeshCFrame">
           <X>182.48404</X>
@@ -1117,6 +1189,10 @@
         <Ref name="PrimaryPart">16</Ref>
         <bool name="DefinesCapabilities">false</bool>
         <float name="ScaleFactor">1</float>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+        <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <int64 name="SourceAssetId">5643738380</int64>
         <BinaryString name="Tags"></BinaryString>
         <OptionalCoordinateFrame name="WorldPivotData">
@@ -1223,6 +1299,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>72.18497</X>
             <Y>116.763466</Y>
@@ -1296,11 +1374,14 @@
               <uri>rbxassetid://5022686366</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436898783</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://6436898783</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -1405,6 +1486,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>104.32587</X>
             <Y>88.94341</Y>
@@ -1479,11 +1562,14 @@
               <uri>rbxassetid://5022684984</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436889824</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://6436889824</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -1493,6 +1579,10 @@
         <string name="Name">Tree1Snowy</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ExplorerIconContent">
+          <null>
+          </null>
+        </Content>
         <token name="LevelOfDetail">0</token>
         <CoordinateFrame name="ModelMeshCFrame">
           <X>-46.014984</X>
@@ -1519,6 +1609,10 @@
         <Ref name="PrimaryPart">null</Ref>
         <bool name="DefinesCapabilities">false</bool>
         <float name="ScaleFactor">1</float>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+        <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
         <OptionalCoordinateFrame name="WorldPivotData">
@@ -1639,6 +1733,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>114.09763</X>
             <Y>251.74208</Y>
@@ -1714,11 +1810,14 @@
               <uri>rbxassetid://6033772924</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436931939</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://99207865513772</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -1823,6 +1922,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>114.29354</X>
             <Y>215.3589</Y>
@@ -1898,11 +1999,14 @@
               <uri>rbxassetid://6033773691</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436911501</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://89848288340768</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -1912,6 +2016,10 @@
         <string name="Name">Tree1</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ExplorerIconContent">
+          <null>
+          </null>
+        </Content>
         <token name="LevelOfDetail">0</token>
         <CoordinateFrame name="ModelMeshCFrame">
           <X>-0.95526886</X>
@@ -1938,6 +2046,10 @@
         <Ref name="PrimaryPart">null</Ref>
         <bool name="DefinesCapabilities">false</bool>
         <float name="ScaleFactor">1</float>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+        <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <int64 name="SourceAssetId">5595201117</int64>
         <BinaryString name="Tags"></BinaryString>
         <OptionalCoordinateFrame name="WorldPivotData">
@@ -2058,6 +2170,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>54.155727</X>
             <Y>119.4878</Y>
@@ -2133,11 +2247,14 @@
               <uri>rbxassetid://5131734708</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436941068</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://99222054010701</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>
@@ -2242,6 +2359,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Vector3 name="size">
             <X>54.248714</X>
             <Y>102.21875</Y>
@@ -2316,11 +2435,14 @@
               <uri>rbxassetid://5123499477</uri>
             </Content>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
+            <int name="SurfaceSlot">-1</int>
             <BinaryString name="Tags"></BinaryString>
-            <ContentId name="TexturePack">
-              <url>rbxassetid://6436945957</url>
-            </ContentId>
+            <Content name="TexturePackContent">
+              <uri>rbxassetid://6436945957</uri>
+            </Content>
           </Properties>
         </Item>
       </Item>

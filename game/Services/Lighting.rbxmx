@@ -7,6 +7,7 @@
         <G>0.41960785</G>
         <B>0.49803922</B>
       </Color3>
+      <float name="AmbientOcclusionIntensity">1</float>
       <BinaryString name="AttributesSerialize">AgAAACYAAABSQlhfTGlnaHRpbmdUZWNobm9sb2d5VW5pZmllZE1pZ3JhdGlvbgMBIAAAAFJCWF9PcmlnaW5hbFRlY2hub2xvZ3lPbkZpbGVMb2FkBAEAAAA=</BinaryString>
       <float name="Brightness">4</float>
       <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
@@ -33,6 +34,7 @@
       <float name="FogStart">0</float>
       <float name="GeographicLatitude">50</float>
       <bool name="GlobalShadows">true</bool>
+      <token name="LightAttenuationMode">0</token>
       <token name="LightingStyle">0</token>
       <Color3 name="OutdoorAmbient">
         <R>0.36862746</R>
@@ -42,6 +44,8 @@
       <bool name="Outlines">true</bool>
       <bool name="PrioritizeLightingQuality">true</bool>
       <bool name="DefinesCapabilities">false</bool>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
       <float name="ShadowSoftness">0.15</float>
       <int64 name="SourceAssetId">-1</int64>
       <BinaryString name="Tags"></BinaryString>

@@ -18,7 +18,7 @@ local shared = require("./_shared")
 local CONFIG = {
 	ManifestPath = "./lune/structure.json",
 	OutputPath = "place.rbxl",
-	RojoConfigPath = process.args[1],
+	RojoConfigPath = if process.args[1] == "--assets-only" then nil else (process.args[1] or "default.project.json"),
 }
 
 -- Table for special containers
@@ -40,7 +40,7 @@ local RESET = shared.colors.RESET
 --------------------------------------------------------------------------------
 -- Core Functions
 --------------------------------------------------------------------------------
-local function loadAndPlaceModel(filePath: string, parent: roblox.Instance, name: string): { roblox.Instance }
+local function loadAndPlaceModel(filePath: string, parent: roblox.Instance, name: string?): { roblox.Instance }
 	if not fs.isFile(filePath) then
 		table.insert(missingFiles, filePath)
 		return {}
@@ -57,7 +57,7 @@ local function loadAndPlaceModel(filePath: string, parent: roblox.Instance, name
 	end
 
 	for _, inst in ipairs(localInstances) do
-		inst.Name = name
+		if name then inst.Name = name end
 		print("Placing instance " .. BLUE .. inst.Name .. RESET)
 		print("  from " .. LIME .. filePath .. RESET)
 		print("  into " .. LIME .. (if parent:IsA('DataModel') then "game" else parent:GetFullName()) .. RESET .. "..")
@@ -84,21 +84,30 @@ local function createOrFindInstance(name: string, parent: roblox.Instance, class
 	return instance
 end
 
-local function processFolder(rootPath: string, parent: roblox.Instance)
-	if not fs.isDir(rootPath) then fs.writeDir(rootPath) end
+local function processFolder(rootPath: string, parent: roblox.Instance): boolean
+	if not fs.isDir(rootPath) then
+		table.insert(missingFiles, rootPath)
+		return false
+	end
 
 	local files = fs.readDir(rootPath)
-	for _, fname in files do
-		local fpath = rootPath .. '/' .. fname
-		local baseName = fname:match("(.+)%..+") or fname
-
-		if fs.isFile(fpath) then
-			loadAndPlaceModel(fpath, parent, baseName)
+	table.sort(files)
+	local complete = true
+	for _, fileName in files do
+		local filePath = rootPath .. "/" .. fileName
+		if fs.isDir(filePath) then
+			local folder = createOrFindInstance(shared.decodeAssetName(fileName), parent)
+			if not processFolder(filePath, folder) then complete = false end
 		else
-			local instance = createOrFindInstance(baseName, parent)
-			processFolder(fpath, instance)
+			local stem = fileName:match("^(.+)%.rbxmx?$")
+			if stem then
+				-- Numbered exports carry their original instance name.
+				local name = if stem:match("~%d+$") then nil else shared.decodeAssetName(stem)
+				if #loadAndPlaceModel(filePath, parent, name) == 0 then complete = false end
+			end
 		end
 	end
+	return complete
 end
 
 local function processNode(props: shared.InstanceProps, name: string, parent: roblox.Instance): boolean
@@ -106,12 +115,12 @@ local function processNode(props: shared.InstanceProps, name: string, parent: ro
 		local instance: roblox.Instance
 		if props.kind.props then
 			instance = loadAndPlaceModel(props.kind.props, parent, name)[1]
+			if not instance then return false end
 		else
 			instance = createOrFindInstance(name, parent, props.kind.realtype)
 		end
 
-		processFolder(props.kind.root, instance)
-		return true
+		return processFolder(props.kind.root, instance)
 	end
 
 	local instance: roblox.Instance
@@ -149,110 +158,50 @@ local function processStructureJson(dataModel: roblox.DataModel): boolean
 	if not success2 then return false end
 	print(LIME .. "Manifest parsed successfully." .. RESET)
 
+	local complete = true
 	for name, props in pairs(manifest.game) do
-		processNode(props, name, dataModel)
+		if not processNode(props, name, dataModel) then complete = false end
 	end
 
 	print("Finished processing all services")
-	return true
+	return complete
 end
 
 --------------------------------------------------------------------------------
 -- Rojo Integration Functions
 --------------------------------------------------------------------------------
-local function getScriptType(file: string): string
-	if file:match("%.server%.lua[u]?$") then return "Script"
-	elseif file:match("%.client%.lua[u]?$") then return "LocalScript"
-	else return "ModuleScript" end
-end
+local function mergeRojoTree(target: roblox.Instance, built: roblox.Instance, tree: any)
+	for property, value in tree["$properties"] or {} do
+		target[property] = if type(value) == "table" then built[property] else value
+	end
 
-local function insertFromPath(path: string, instance: roblox.Instance, level: number?)
-	local levelNum = level or 0
-	if not fs.isDir(path) then return end
-	local items = fs.readDir(path)
-	for _, file in items do
-		local full = path .. "/" .. file
-		if fs.isFile(full) then
-			if file:match("%.lua[u]?$") and file ~= "init.lua" and file ~= "init.luau" then
-				local script = roblox.Instance.new(getScriptType(file))
-				script.Name = file:gsub("%.lua[u]?$", "")
-				script.Source = fs.readFile(full)
-				script.Parent = instance
-				print(string.rep("  ", levelNum) .. "├── " .. BLUE .. script.ClassName .. RESET .. ": " .. LIME .. script:GetFullName() .. RESET)
-			elseif file:match("%.rbxm?$") then
-				local instances = roblox.deserializeModel(fs.readFile(full))
-				for _, inst in instances do inst.Parent = instance end
-				print(string.rep("  ", levelNum) .. "├── Inserted model: " .. LIME .. file .. RESET)
-			end
-		elseif fs.isDir(full) then
-			local initPath = full .. "/init.lua"
-			if not fs.isFile(initPath) then initPath = full .. "/init.luau" end
-			if fs.isFile(initPath) then
-				local script = roblox.Instance.new("ModuleScript")
-				script.Name = file
-				script.Source = fs.readFile(initPath)
-				script.Parent = instance
-				print(string.rep("  ", levelNum) .. "├── " .. BLUE .. "ModuleScript" .. RESET .. " from init: " .. LIME .. script:GetFullName() .. RESET)
-				insertFromPath(full, script, levelNum + 1)
+	for name, childTree in tree do
+		if name:sub(1, 1) ~= "$" then
+			local source = assert(built:FindFirstChild(name), "Rojo build is missing " .. name)
+			local existing = target:FindFirstChild(name)
+			if existing and not childTree["$path"] then
+				mergeRojoTree(existing, source, childTree)
 			else
-				local folder = roblox.Instance.new("Folder")
-				folder.Name = file
-				folder.Parent = instance
-				print(string.rep("  ", levelNum) .. "├── " .. BLUE .. "Folder" .. RESET .. ": " .. LIME .. folder:GetFullName() .. RESET)
-				insertFromPath(full, folder, levelNum + 1)
+				if existing then existing:Destroy() end
+				source.Parent = target
 			end
 		end
 	end
 end
 
-local function processTree(tree: any, currentInstance: roblox.Instance)
-	local pathValue: string?
-	for key, value in tree do
-		if key == "$path" then
-			pathValue = value
-		elseif key ~= "$className" then
-			if key == "$properties" then
-				for prop, val in value do
-					currentInstance[prop] = val
-				end
-			elseif type(value) == "table" then
-				local child = currentInstance:FindFirstChild(key) or roblox.Instance.new(value["$className"] or "Folder")
-				child.Name = key
-				child.Parent = currentInstance
-				print("Processed: " .. LIME .. key .. RESET)
-				processTree(value, child)
-			end
-		end
-	end
-	if pathValue then
-		-- pretty stupid fix for relative paths, required for building from nested rojo projects, specifically when using ../../ to go up directories
-		local adjustedPath = if pathValue:sub(1, 6) == "../../" then pathValue:sub(7) else pathValue
-		if currentInstance.Name ~= "rbxts_include" then
-			for _, child in currentInstance:GetChildren() do
-				child.Parent = nil
-			end
-		end
-		print("Inserting from: " .. LIME .. adjustedPath .. RESET)
-		insertFromPath(adjustedPath, currentInstance, 0)
-	end
-end
-
-local function integrateRojoScripts(dataModel: roblox.DataModel)
-	if not CONFIG.RojoConfigPath then
-		print("No Rojo config path provided, skipping Rojo integration.")
-		return
+local function integrateRojoScripts(dataModel: roblox.DataModel, configPath: string, temporaryPath: string)
+	local config = serde.decode("json", fs.readFile(configPath))
+	if configPath == "default.project.json" and not fs.isDir("out") then
+		print("Compiling TypeScript for the first build...")
+		local compile = process.exec("npm", { "run", "build" }, { shell = true })
+		assert(compile.ok, "TypeScript build failed:\n" .. compile.stdout .. compile.stderr)
 	end
 
-	print("Loading rojo config from: " .. LIME .. CONFIG.RojoConfigPath .. RESET)
-	local success, rojoConfig = shared.protectedCall(function() return fs.readFile(CONFIG.RojoConfigPath) end, "Failed to read rojo config")
-	if not success then return end
-
-	local success2, rojo = shared.protectedCall(function() return serde.decode("json", rojoConfig) end, "Failed to parse rojo config")
-	if not success2 then return end
-	print(LIME .. "Rojo config loaded." .. RESET)
-
-	print("Processing rojo tree...")
-	processTree(rojo.tree, dataModel)
+	print("Building compiled scripts and dependencies with Rojo...")
+	local result = process.exec("rojo", { "build", configPath, "--output", temporaryPath })
+	assert(result.ok, "Rojo build failed:\n" .. result.stdout .. result.stderr)
+	local built = roblox.deserializePlace(fs.readFile(temporaryPath))
+	mergeRojoTree(dataModel, built, config.tree)
 end
 
 --------------------------------------------------------------------------------
@@ -283,24 +232,20 @@ local function main(): boolean
 		camera.CFrame = CFrame.new(Vector3.new(165.52, -16352.801, 108.668)) * fromOrientation(rad(-19.818), rad(52.103), -0)
 	end
 
-	print("Serializing the place...")
-	local success2, output = shared.protectedCall(function() return roblox.serializePlace(dataModel) end, "Failed to serialize place")
-	if not success2 then return false end
-	print("Writing place to: " .. LIME .. CONFIG.OutputPath .. RESET)
-	local success3 = shared.protectedCall(function() fs.writeFile(CONFIG.OutputPath, output) end, "Failed to write place.rbxl")
-	if not success3 then return false end
+	local suffix = tostring(os.time()) .. "-" .. tostring(math.random(1, 2 ^ 30))
+	local temporaryPath = ".assemble-" .. suffix .. ".rbxl"
+	local wrotePlace = shared.protectedCall(function()
+		if CONFIG.RojoConfigPath then
+			integrateRojoScripts(dataModel, CONFIG.RojoConfigPath, temporaryPath)
+		end
+
+		print("Serializing the place...")
+		fs.writeFile(temporaryPath, roblox.serializePlace(dataModel))
+		fs.move(temporaryPath, CONFIG.OutputPath, true)
+	end, "Could not assemble place.rbxl")
+	if fs.isFile(temporaryPath) then fs.removeFile(temporaryPath) end
+	if not wrotePlace then return false end
 	print("Place saved successfully to " .. LIME .. CONFIG.OutputPath .. RESET)
-
-	integrateRojoScripts(dataModel)
-
-	if CONFIG.RojoConfigPath then
-		print("Serializing place after rojo integration...")
-		local success4, serialized = shared.protectedCall(function() return roblox.serializePlace(dataModel) end, "Failed to serialize place after rojo")
-		if not success4 then return false end
-		local success5 = shared.protectedCall(function() fs.writeFile(CONFIG.OutputPath, serialized) end, "Failed to write updated place.rbxl")
-		if not success5 then return false end
-		print(LIME .. "Place updated!" .. RESET)
-	end
 
 	return #criticalErrors == 0
 end
@@ -309,11 +254,12 @@ end
 -- Script Execution and Final Report
 --------------------------------------------------------------------------------
 print("--- Starting Build ---")
-local buildSuccessful = shared.protectedCall(main, "Main build function failed unexpectedly")
+local completed, result = shared.protectedCall(main, "Main build function failed unexpectedly")
+local buildSuccessful = completed and result
 
 print("\n--- Build Summary ---")
 if #missingFiles > 0 then
-	print("The following files were missing (and skipped):")
+	print("The following required inputs were missing:")
 	for _, file in ipairs(missingFiles) do
 		print("  - " .. file)
 	end
@@ -338,5 +284,5 @@ end
 print("--- End of Build Summary ---")
 
 if not buildSuccessful or #criticalErrors > 0 then
-	((os :: unknown) :: { exit: (number) -> () }).exit(1)
+	process.exit(1)
 end

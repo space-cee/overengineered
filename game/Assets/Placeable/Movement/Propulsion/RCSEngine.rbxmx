@@ -4,6 +4,10 @@
       <string name="Name">RCSEngine</string>
       <BinaryString name="AttributesSerialize"></BinaryString>
       <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+      <Content name="ExplorerIconContent">
+        <null>
+        </null>
+      </Content>
       <token name="LevelOfDetail">0</token>
       <CoordinateFrame name="ModelMeshCFrame">
         <X>0</X>
@@ -30,6 +34,10 @@
       <Ref name="PrimaryPart">1</Ref>
       <bool name="DefinesCapabilities">false</bool>
       <float name="ScaleFactor">0.7</float>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
+      <SharedString name="SlimHash">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
+      <SharedString name="SlimNormalizationData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
       <int64 name="SourceAssetId">-1</int64>
       <BinaryString name="Tags"></BinaryString>
       <OptionalCoordinateFrame name="WorldPivotData">
@@ -40,7 +48,18 @@
         <string name="Name">WeldRegions</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <Content name="ExplorerIconContent">
+          <null>
+          </null>
+        </Content>
+        <Color3 name="IconTint">
+          <R>0</R>
+          <G>0</G>
+          <B>0</B>
+        </Color3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
       </Properties>
@@ -123,6 +142,8 @@
             <Z>0</Z>
           </Vector3>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <token name="shape">1</token>
           <Vector3 name="size">
             <X>0.107938275</X>
@@ -149,9 +170,6 @@
         <string name="Name">Engine5Emitter</string>
         <SharedString name="AeroMeshData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <bool name="Anchored">true</bool>
-        <ContentId name="AssetId">
-          <url>https://www.roblox.com//asset/?id=104258421648689</url>
-        </ContentId>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <bool name="AudioCanCollide">true</bool>
         <float name="BackParamA">-0.5</float>
@@ -188,6 +206,9 @@
         <int name="CollisionGroupId">2</int>
         <Color3uint8 name="Color3uint8">1118481</Color3uint8>
         <int name="ComponentIndex">-1</int>
+        <Content name="Content">
+          <uri>https://www.roblox.com//asset/?id=104258421648689</uri>
+        </Content>
         <PhysicalProperties name="CustomPhysicalProperties">
           <CustomPhysics>false</CustomPhysics>
         </PhysicalProperties>
@@ -246,6 +267,8 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.057006836</X>
           <Y>0.4013672</Y>
@@ -260,6 +283,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">1</float>
+        <int name="TriangleCount">0</int>
         <Vector3 name="UnscaledCofm">
           <X>-0.0000005316891</X>
           <Y>0.0005480303</Y>
@@ -291,10 +315,23 @@
             <Y>0</Y>
             <Z>0</Z>
           </Vector3>
+          <NumberSequence name="AlphaErosion">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <NumberSequence name="BaseWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Brightness">0</float>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <ColorSequence name="Color">0 1 1 1 0 1 1 1 1 0 </ColorSequence>
+          <Content name="DetailContent">
+            <uri>rbxassetid://114817445425875</uri>
+          </Content>
+          <bool name="DetailEnabled">false</bool>
+          <NumberRange name="DetailRotSpeed">0 0 </NumberRange>
+          <NumberRange name="DetailRotation">0 0 </NumberRange>
+          <NumberSequence name="DetailScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="DetailSquash">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Drag">0</float>
           <token name="EmissionDirection">0</token>
           <bool name="Enabled">false</bool>
@@ -315,6 +352,8 @@
           <NumberRange name="RotSpeed">100 100 </NumberRange>
           <NumberRange name="Rotation">1 1 </NumberRange>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <token name="Shape">0</token>
           <token name="ShapeInOut">0</token>
           <float name="ShapePartial">1</float>
@@ -328,12 +367,22 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 -0.75 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=8773907951</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=8773907951</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.6695761 0.41875 0 1 1 0 </NumberSequence>
           <float name="VelocityInheritance">0</float>
+          <Content name="WarpContent">
+            <uri>rbxassetid://136564188360271</uri>
+          </Content>
+          <bool name="WarpEnabled">false</bool>
+          <NumberRange name="WarpRotSpeed">0 0 </NumberRange>
+          <NumberRange name="WarpRotation">0 0 </NumberRange>
+          <NumberSequence name="WarpScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="WarpSquash">0 0 0 1 0 0 </NumberSequence>
           <bool name="WindAffectsDrag">true</bool>
           <float name="ZOffset">0</float>
         </Properties>
@@ -360,6 +409,8 @@
           <Ref name="Part0Internal">4</Ref>
           <Ref name="Part1Internal">7</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -371,9 +422,6 @@
         <string name="Name">Engine4Emitter</string>
         <SharedString name="AeroMeshData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <bool name="Anchored">true</bool>
-        <ContentId name="AssetId">
-          <url>https://www.roblox.com//asset/?id=71186209278417</url>
-        </ContentId>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <bool name="AudioCanCollide">true</bool>
         <float name="BackParamA">-0.5</float>
@@ -410,6 +458,9 @@
         <int name="CollisionGroupId">2</int>
         <Color3uint8 name="Color3uint8">1118481</Color3uint8>
         <int name="ComponentIndex">-1</int>
+        <Content name="Content">
+          <uri>https://www.roblox.com//asset/?id=71186209278417</uri>
+        </Content>
         <PhysicalProperties name="CustomPhysicalProperties">
           <CustomPhysics>false</CustomPhysics>
         </PhysicalProperties>
@@ -468,6 +519,8 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.057037354</X>
           <Y>0.4013672</Y>
@@ -482,6 +535,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">1</float>
+        <int name="TriangleCount">0</int>
         <Vector3 name="UnscaledCofm">
           <X>0.000016558364</X>
           <Y>0.0005420561</Y>
@@ -513,10 +567,23 @@
             <Y>0</Y>
             <Z>0</Z>
           </Vector3>
+          <NumberSequence name="AlphaErosion">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <NumberSequence name="BaseWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Brightness">0</float>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <ColorSequence name="Color">0 1 1 1 0 1 1 1 1 0 </ColorSequence>
+          <Content name="DetailContent">
+            <uri>rbxassetid://114817445425875</uri>
+          </Content>
+          <bool name="DetailEnabled">false</bool>
+          <NumberRange name="DetailRotSpeed">0 0 </NumberRange>
+          <NumberRange name="DetailRotation">0 0 </NumberRange>
+          <NumberSequence name="DetailScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="DetailSquash">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Drag">0</float>
           <token name="EmissionDirection">0</token>
           <bool name="Enabled">false</bool>
@@ -537,6 +604,8 @@
           <NumberRange name="RotSpeed">100 100 </NumberRange>
           <NumberRange name="Rotation">1 1 </NumberRange>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <token name="Shape">0</token>
           <token name="ShapeInOut">0</token>
           <float name="ShapePartial">1</float>
@@ -550,12 +619,22 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 -0.75 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=8773907951</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=8773907951</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.6695761 0.41875 0 1 1 0 </NumberSequence>
           <float name="VelocityInheritance">0</float>
+          <Content name="WarpContent">
+            <uri>rbxassetid://136564188360271</uri>
+          </Content>
+          <bool name="WarpEnabled">false</bool>
+          <NumberRange name="WarpRotSpeed">0 0 </NumberRange>
+          <NumberRange name="WarpRotation">0 0 </NumberRange>
+          <NumberSequence name="WarpScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="WarpSquash">0 0 0 1 0 0 </NumberSequence>
           <bool name="WindAffectsDrag">true</bool>
           <float name="ZOffset">0</float>
         </Properties>
@@ -582,6 +661,8 @@
           <Ref name="Part0Internal">8</Ref>
           <Ref name="Part1Internal">11</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -593,9 +674,6 @@
         <string name="Name">Engine3Emitter</string>
         <SharedString name="AeroMeshData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <bool name="Anchored">true</bool>
-        <ContentId name="AssetId">
-          <url>https://www.roblox.com//asset/?id=114555554577070</url>
-        </ContentId>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <bool name="AudioCanCollide">true</bool>
         <float name="BackParamA">-0.5</float>
@@ -632,6 +710,9 @@
         <int name="CollisionGroupId">2</int>
         <Color3uint8 name="Color3uint8">1118481</Color3uint8>
         <int name="ComponentIndex">-1</int>
+        <Content name="Content">
+          <uri>https://www.roblox.com//asset/?id=114555554577070</uri>
+        </Content>
         <PhysicalProperties name="CustomPhysicalProperties">
           <CustomPhysics>false</CustomPhysics>
         </PhysicalProperties>
@@ -690,6 +771,8 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.05700302</X>
           <Y>0.39941406</Y>
@@ -704,6 +787,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">1</float>
+        <int name="TriangleCount">0</int>
         <Vector3 name="UnscaledCofm">
           <X>0.0000019094662</X>
           <Y>0.00095386914</Y>
@@ -749,6 +833,8 @@
           <Ref name="Part0Internal">12</Ref>
           <Ref name="Part1Internal">14</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -762,10 +848,23 @@
             <Y>0</Y>
             <Z>0</Z>
           </Vector3>
+          <NumberSequence name="AlphaErosion">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <NumberSequence name="BaseWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Brightness">0</float>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <ColorSequence name="Color">0 1 1 1 0 1 1 1 1 0 </ColorSequence>
+          <Content name="DetailContent">
+            <uri>rbxassetid://114817445425875</uri>
+          </Content>
+          <bool name="DetailEnabled">false</bool>
+          <NumberRange name="DetailRotSpeed">0 0 </NumberRange>
+          <NumberRange name="DetailRotation">0 0 </NumberRange>
+          <NumberSequence name="DetailScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="DetailSquash">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Drag">0</float>
           <token name="EmissionDirection">0</token>
           <bool name="Enabled">false</bool>
@@ -786,6 +885,8 @@
           <NumberRange name="RotSpeed">100 100 </NumberRange>
           <NumberRange name="Rotation">1 1 </NumberRange>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <token name="Shape">0</token>
           <token name="ShapeInOut">0</token>
           <float name="ShapePartial">1</float>
@@ -799,12 +900,22 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 -0.75 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=8773907951</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=8773907951</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.6695761 0.41875 0 1 1 0 </NumberSequence>
           <float name="VelocityInheritance">0</float>
+          <Content name="WarpContent">
+            <uri>rbxassetid://136564188360271</uri>
+          </Content>
+          <bool name="WarpEnabled">false</bool>
+          <NumberRange name="WarpRotSpeed">0 0 </NumberRange>
+          <NumberRange name="WarpRotation">0 0 </NumberRange>
+          <NumberSequence name="WarpScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="WarpSquash">0 0 0 1 0 0 </NumberSequence>
           <bool name="WindAffectsDrag">true</bool>
           <float name="ZOffset">0</float>
         </Properties>
@@ -889,6 +1000,8 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <token name="shape">1</token>
         <Vector3 name="size">
           <X>4</X>
@@ -930,6 +1043,8 @@
           <Ref name="Part0Internal">1</Ref>
           <Ref name="Part1Internal">17</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -1037,13 +1152,15 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.8200002</X>
           <Y>0.59457296</Y>
           <Z>0.5945729</Z>
         </Vector3>
         <int64 name="SourceAssetId">-1</int64>
-        <BinaryString name="Tags">U1RBVElDX01BVEVSSUFMAFNUQVRJQ19DT0xPUg==</BinaryString>
+        <BinaryString name="Tags">U1RBVElDX0NPTE9SAFNUQVRJQ19NQVRFUklBTA==</BinaryString>
         <Content name="TextureContent">
           <null>
           </null>
@@ -1096,6 +1213,8 @@
           </CoordinateFrame>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -1121,6 +1240,8 @@
           <float name="EmitterSize">40</float>
           <token name="RollOffMode">3</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Ref name="SoundGroup">null</Ref>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
@@ -1150,6 +1271,8 @@
           <Ref name="Part0Internal">18</Ref>
           <Ref name="Part1Internal">17</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -1172,6 +1295,8 @@
           </Vector3>
           <token name="RelativeTo">0</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -1186,6 +1311,8 @@
           <Ref name="Part0">null</Ref>
           <Ref name="Part1">null</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
         </Properties>
@@ -1292,13 +1419,15 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.8200002</X>
           <Y>0.59457296</Y>
           <Z>0.5945729</Z>
         </Vector3>
         <int64 name="SourceAssetId">-1</int64>
-        <BinaryString name="Tags">U1RBVElDX01BVEVSSUFMAFNUQVRJQ19DT0xPUg==</BinaryString>
+        <BinaryString name="Tags">U1RBVElDX0NPTE9SAFNUQVRJQ19NQVRFUklBTA==</BinaryString>
         <Content name="TextureContent">
           <null>
           </null>
@@ -1353,6 +1482,8 @@
           <Ref name="Part0Internal">24</Ref>
           <Ref name="Part1Internal">17</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -1378,6 +1509,8 @@
           <float name="EmitterSize">40</float>
           <token name="RollOffMode">3</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Ref name="SoundGroup">null</Ref>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
@@ -1402,6 +1535,8 @@
           </Vector3>
           <token name="RelativeTo">0</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -1416,6 +1551,8 @@
           <Ref name="Part0">null</Ref>
           <Ref name="Part1">null</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
         </Properties>
@@ -1440,6 +1577,8 @@
           </CoordinateFrame>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -1451,9 +1590,6 @@
         <string name="Name">Engine2Emitter</string>
         <SharedString name="AeroMeshData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <bool name="Anchored">true</bool>
-        <ContentId name="AssetId">
-          <url>https://www.roblox.com//asset/?id=101543038674695</url>
-        </ContentId>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <bool name="AudioCanCollide">true</bool>
         <float name="BackParamA">-0.5</float>
@@ -1490,6 +1626,9 @@
         <int name="CollisionGroupId">2</int>
         <Color3uint8 name="Color3uint8">1118481</Color3uint8>
         <int name="ComponentIndex">-1</int>
+        <Content name="Content">
+          <uri>https://www.roblox.com//asset/?id=101543038674695</uri>
+        </Content>
         <PhysicalProperties name="CustomPhysicalProperties">
           <CustomPhysics>false</CustomPhysics>
         </PhysicalProperties>
@@ -1548,6 +1687,8 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.05700302</X>
           <Y>0.39941406</Y>
@@ -1562,6 +1703,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">1</float>
+        <int name="TriangleCount">0</int>
         <Vector3 name="UnscaledCofm">
           <X>0.0000017374877</X>
           <Y>0.0007162699</Y>
@@ -1607,6 +1749,8 @@
           <Ref name="Part0Internal">30</Ref>
           <Ref name="Part1Internal">24</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -1620,10 +1764,23 @@
             <Y>0</Y>
             <Z>0</Z>
           </Vector3>
+          <NumberSequence name="AlphaErosion">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <NumberSequence name="BaseWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Brightness">0</float>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <ColorSequence name="Color">0 1 1 1 0 1 1 1 1 0 </ColorSequence>
+          <Content name="DetailContent">
+            <uri>rbxassetid://114817445425875</uri>
+          </Content>
+          <bool name="DetailEnabled">false</bool>
+          <NumberRange name="DetailRotSpeed">0 0 </NumberRange>
+          <NumberRange name="DetailRotation">0 0 </NumberRange>
+          <NumberSequence name="DetailScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="DetailSquash">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Drag">0</float>
           <token name="EmissionDirection">0</token>
           <bool name="Enabled">false</bool>
@@ -1644,6 +1801,8 @@
           <NumberRange name="RotSpeed">100 100 </NumberRange>
           <NumberRange name="Rotation">1 1 </NumberRange>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <token name="Shape">0</token>
           <token name="ShapeInOut">0</token>
           <float name="ShapePartial">1</float>
@@ -1657,12 +1816,22 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 -0.75 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=8773907951</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=8773907951</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.6695761 0.41875 0 1 1 0 </NumberSequence>
           <float name="VelocityInheritance">0</float>
+          <Content name="WarpContent">
+            <uri>rbxassetid://136564188360271</uri>
+          </Content>
+          <bool name="WarpEnabled">false</bool>
+          <NumberRange name="WarpRotSpeed">0 0 </NumberRange>
+          <NumberRange name="WarpRotation">0 0 </NumberRange>
+          <NumberSequence name="WarpScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="WarpSquash">0 0 0 1 0 0 </NumberSequence>
           <bool name="WindAffectsDrag">true</bool>
           <float name="ZOffset">0</float>
         </Properties>
@@ -1769,6 +1938,8 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.8</X>
           <Y>0.8000001</Y>
@@ -1814,9 +1985,6 @@
         <string name="Name">Engine1Emitter</string>
         <SharedString name="AeroMeshData">rxNJufX5oaagQE3qNtzJSQ==</SharedString>
         <bool name="Anchored">true</bool>
-        <ContentId name="AssetId">
-          <url>https://www.roblox.com//asset/?id=116025177751524</url>
-        </ContentId>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <bool name="AudioCanCollide">true</bool>
         <float name="BackParamA">-0.5</float>
@@ -1853,6 +2021,9 @@
         <int name="CollisionGroupId">2</int>
         <Color3uint8 name="Color3uint8">1118481</Color3uint8>
         <int name="ComponentIndex">-1</int>
+        <Content name="Content">
+          <uri>https://www.roblox.com//asset/?id=116025177751524</uri>
+        </Content>
         <PhysicalProperties name="CustomPhysicalProperties">
           <CustomPhysics>false</CustomPhysics>
         </PhysicalProperties>
@@ -1911,6 +2082,8 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.057617188</X>
           <Y>0.4000244</Y>
@@ -1925,6 +2098,7 @@
         <token name="TopSurface">0</token>
         <token name="TopSurfaceInput">0</token>
         <float name="Transparency">1</float>
+        <int name="TriangleCount">0</int>
         <Vector3 name="UnscaledCofm">
           <X>0.0004655897</X>
           <Y>0.000048126236</Y>
@@ -1970,6 +2144,8 @@
           <Ref name="Part0Internal">33</Ref>
           <Ref name="Part1Internal">18</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -1983,10 +2159,23 @@
             <Y>0</Y>
             <Z>0</Z>
           </Vector3>
+          <NumberSequence name="AlphaErosion">0 0 0 1 0 0 </NumberSequence>
           <BinaryString name="AttributesSerialize"></BinaryString>
+          <NumberSequence name="BaseWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Brightness">0</float>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <ColorSequence name="Color">0 1 1 1 0 1 1 1 1 0 </ColorSequence>
+          <Content name="DetailContent">
+            <uri>rbxassetid://114817445425875</uri>
+          </Content>
+          <bool name="DetailEnabled">false</bool>
+          <NumberRange name="DetailRotSpeed">0 0 </NumberRange>
+          <NumberRange name="DetailRotation">0 0 </NumberRange>
+          <NumberSequence name="DetailScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="DetailSquash">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="DetailWarpStrength">0 1 0 1 1 0 </NumberSequence>
           <float name="Drag">0</float>
           <token name="EmissionDirection">0</token>
           <bool name="Enabled">false</bool>
@@ -2007,6 +2196,8 @@
           <NumberRange name="RotSpeed">100 100 </NumberRange>
           <NumberRange name="Rotation">1 1 </NumberRange>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <token name="Shape">0</token>
           <token name="ShapeInOut">0</token>
           <float name="ShapePartial">1</float>
@@ -2020,12 +2211,22 @@
           </Vector2>
           <NumberSequence name="Squash">0 0 0 1 -0.75 0 </NumberSequence>
           <BinaryString name="Tags"></BinaryString>
-          <ContentId name="Texture">
-            <url>http://www.roblox.com/asset/?id=8773907951</url>
-          </ContentId>
+          <Content name="TextureContent">
+            <uri>http://www.roblox.com/asset/?id=8773907951</uri>
+          </Content>
           <float name="TimeScale">1</float>
           <NumberSequence name="Transparency">0 0 0 0.6695761 0.41875 0 1 1 0 </NumberSequence>
           <float name="VelocityInheritance">0</float>
+          <Content name="WarpContent">
+            <uri>rbxassetid://136564188360271</uri>
+          </Content>
+          <bool name="WarpEnabled">false</bool>
+          <NumberRange name="WarpRotSpeed">0 0 </NumberRange>
+          <NumberRange name="WarpRotation">0 0 </NumberRange>
+          <NumberSequence name="WarpScrollSpeedX">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpScrollSpeedY">0 0 0 1 0 0 </NumberSequence>
+          <NumberSequence name="WarpSize">0 1 0 1 1 0 </NumberSequence>
+          <NumberSequence name="WarpSquash">0 0 0 1 0 0 </NumberSequence>
           <bool name="WindAffectsDrag">true</bool>
           <float name="ZOffset">0</float>
         </Properties>
@@ -2132,13 +2333,15 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.8200002</X>
           <Y>0.59457296</Y>
           <Z>0.5945729</Z>
         </Vector3>
         <int64 name="SourceAssetId">-1</int64>
-        <BinaryString name="Tags">U1RBVElDX01BVEVSSUFMAFNUQVRJQ19DT0xPUg==</BinaryString>
+        <BinaryString name="Tags">U1RBVElDX0NPTE9SAFNUQVRJQ19NQVRFUklBTA==</BinaryString>
         <Content name="TextureContent">
           <null>
           </null>
@@ -2191,6 +2394,8 @@
           </CoordinateFrame>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -2218,6 +2423,8 @@
           <Ref name="Part0Internal">11</Ref>
           <Ref name="Part1Internal">17</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -2243,6 +2450,8 @@
           <float name="EmitterSize">40</float>
           <token name="RollOffMode">3</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Ref name="SoundGroup">null</Ref>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
@@ -2267,6 +2476,8 @@
           </Vector3>
           <token name="RelativeTo">0</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -2281,6 +2492,8 @@
           <Ref name="Part0">null</Ref>
           <Ref name="Part1">null</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
         </Properties>
@@ -2387,13 +2600,15 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.8200002</X>
           <Y>0.59457296</Y>
           <Z>0.5945729</Z>
         </Vector3>
         <int64 name="SourceAssetId">-1</int64>
-        <BinaryString name="Tags">U1RBVElDX01BVEVSSUFMAFNUQVRJQ19DT0xPUg==</BinaryString>
+        <BinaryString name="Tags">U1RBVElDX0NPTE9SAFNUQVRJQ19NQVRFUklBTA==</BinaryString>
         <Content name="TextureContent">
           <null>
           </null>
@@ -2446,6 +2661,8 @@
           <float name="EmitterSize">40</float>
           <token name="RollOffMode">3</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Ref name="SoundGroup">null</Ref>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
@@ -2462,6 +2679,8 @@
           <Ref name="Part0">null</Ref>
           <Ref name="Part1">null</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
         </Properties>
@@ -2486,6 +2705,8 @@
           </CoordinateFrame>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -2508,6 +2729,8 @@
           </Vector3>
           <token name="RelativeTo">0</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -2535,6 +2758,8 @@
           <Ref name="Part0Internal">14</Ref>
           <Ref name="Part1Internal">17</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -2642,13 +2867,15 @@
           <Z>0</Z>
         </Vector3>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <Vector3 name="size">
           <X>0.8200002</X>
           <Y>0.59457296</Y>
           <Z>0.5945729</Z>
         </Vector3>
         <int64 name="SourceAssetId">-1</int64>
-        <BinaryString name="Tags">U1RBVElDX01BVEVSSUFMAFNUQVRJQ19DT0xPUg==</BinaryString>
+        <BinaryString name="Tags">U1RBVElDX0NPTE9SAFNUQVRJQ19NQVRFUklBTA==</BinaryString>
         <Content name="TextureContent">
           <null>
           </null>
@@ -2698,6 +2925,8 @@
           </Vector3>
           <token name="RelativeTo">0</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -2725,6 +2954,8 @@
           <Ref name="Part0Internal">7</Ref>
           <Ref name="Part1Internal">17</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <int name="State">3</int>
           <BinaryString name="Tags"></BinaryString>
@@ -2739,6 +2970,8 @@
           <Ref name="Part0">null</Ref>
           <Ref name="Part1">null</Ref>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
         </Properties>
@@ -2763,6 +2996,8 @@
           </CoordinateFrame>
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <bool name="Visible">false</bool>
@@ -2788,6 +3023,8 @@
           <float name="EmitterSize">40</float>
           <token name="RollOffMode">3</token>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <Ref name="SoundGroup">null</Ref>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>

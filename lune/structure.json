@@ -42,7 +42,7 @@
 		},
 		"ReplicatedFirst": {
 			"children": {
-				"3D Atmosphere": {
+				"3D Atmosphereold": {
 					"path": "./game/ReplicatedFirst/Atmosphere.rbxmx"
 				}
 			}
@@ -57,6 +57,9 @@
 				},
 				"Remotes": {
 					"path": "./game/ReplicatedStorage/Remotes.rbxmx"
+				},
+				"ImpactParticle": {
+					"path": "./game/ReplicatedStorage/ImpactParticle.rbxmx"
 				}
 			}
 		},
@@ -65,6 +68,9 @@
 			"children": {
 				"Map Scripts": {
 					"path": "./game/ServerScriptService/MapScripts.rbxmx"
+				},
+				"NexusVRCharacterModelLoader": {
+					"path": "./game/ServerScriptService/NexusVRCharacterModelLoader.rbxmx"
 				}
 			}
 		},
@@ -83,6 +89,9 @@
 					"children": {
 						"PlayerModule": {
 							"path": "./game/StarterPlayerScripts/PlayerModule.rbxmx"
+						},
+						"Changelog": {
+							"path": "./game/StarterPlayerScripts/Changelog.rbxmx"
 						}
 					}
 				}
@@ -93,6 +102,25 @@
 		},
 		"TextChatService": {
 			"path": "./game/Services/TextChatService.rbxmx"
+		},
+		"AvatarSettings": {
+			"path": "./game/Services/AvatarSettings.rbxmx"
+		},
+		"ServerStorage": {
+			"children": {
+				"RoadPlugin-SegmentModels": {
+					"path": "./game/ServerStorage/RoadPlugin-SegmentModels.rbxmx"
+				},
+				"CorrodedMetalReplace": {
+					"path": "./game/ServerStorage/CorrodedMetalReplace.rbxmx"
+				},
+				"Water1": {
+					"path": "./game/ServerStorage/Water1.rbxmx"
+				},
+				"RBX_ANIMSAVES": {
+					"path": "./game/ServerStorage/RBX_ANIMSAVES.rbxmx"
+				}
+			}
 		}
 	}
 }

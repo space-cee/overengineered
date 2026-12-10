@@ -4,36 +4,53 @@
       <string name="Name">Remotes</string>
       <BinaryString name="AttributesSerialize"></BinaryString>
       <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+      <Content name="ExplorerIconContent">
+        <null>
+        </null>
+      </Content>
+      <Color3 name="IconTint">
+        <R>0</R>
+        <G>0</G>
+        <B>0</B>
+      </Color3>
       <bool name="DefinesCapabilities">false</bool>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
       <int64 name="SourceAssetId">-1</int64>
       <BinaryString name="Tags"></BinaryString>
     </Properties>
-    <Item class="RemoteEvent" referent="1">
+    <Item class="RemoteFunction" referent="1">
       <Properties>
-        <string name="Name">ReplicatedStorage</string>
+        <string name="Name">AiChatRF</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="DefinesCapabilities">false</bool>
-        <int64 name="SourceAssetId">10248160714</int64>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
       </Properties>
     </Item>
     <Item class="RemoteEvent" referent="2">
       <Properties>
-        <string name="Name">JoinPrivateServer</string>
+        <string name="Name">AnnounceEvent</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
       </Properties>
     </Item>
-    <Item class="BindableEvent" referent="3">
+    <Item class="RemoteEvent" referent="3">
       <Properties>
-        <string name="Name">HeadLookToggle</string>
+        <string name="Name">CameraShakeGlobalEvent</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
       </Properties>
@@ -44,37 +61,45 @@
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
       </Properties>
     </Item>
-    <Item class="RemoteEvent" referent="5">
+    <Item class="BindableEvent" referent="5">
       <Properties>
-        <string name="Name">CameraShakeGlobalEvent</string>
+        <string name="Name">HeadLookToggle</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
       </Properties>
     </Item>
     <Item class="RemoteEvent" referent="6">
       <Properties>
-        <string name="Name">AnnounceEvent</string>
+        <string name="Name">JoinPrivateServer</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <int64 name="SourceAssetId">-1</int64>
         <BinaryString name="Tags"></BinaryString>
       </Properties>
     </Item>
-    <Item class="RemoteFunction" referent="7">
+    <Item class="RemoteEvent" referent="7">
       <Properties>
-        <string name="Name">AiChatRF</string>
+        <string name="Name">ReplicatedStorage</string>
         <BinaryString name="AttributesSerialize"></BinaryString>
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="DefinesCapabilities">false</bool>
-        <int64 name="SourceAssetId">-1</int64>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">10248160714</int64>
         <BinaryString name="Tags"></BinaryString>
       </Properties>
     </Item>

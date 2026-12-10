@@ -1,0 +1,52 @@
+<roblox version="4">
+  <Item class="MaterialVariant" referent="0">
+    <Properties>
+      <string name="Name">CorrodedMetalReplace</string>
+      <token name="AlphaMode">3</token>
+      <BinaryString name="AttributesSerialize"></BinaryString>
+      <token name="BaseMaterial">1040</token>
+      <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+      <Content name="ColorMapContent">
+        <uri>rbxassetid://93005601398081</uri>
+      </Content>
+      <PhysicalProperties name="CustomPhysicalProperties">
+        <CustomPhysics>true</CustomPhysics>
+        <Density>10</Density>
+        <Friction>0.7</Friction>
+        <Elasticity>0.2</Elasticity>
+        <FrictionWeight>1</FrictionWeight>
+        <ElasticityWeight>1</ElasticityWeight>
+        <AcousticAbsorption>1</AcousticAbsorption>
+      </PhysicalProperties>
+      <Content name="EmissiveMaskContent">
+        <null>
+        </null>
+      </Content>
+      <float name="EmissiveStrength">1</float>
+      <Color3 name="EmissiveTint">
+        <R>1</R>
+        <G>1</G>
+        <B>1</B>
+      </Color3>
+      <token name="MaterialPattern">1</token>
+      <Content name="MetalnessMapContent">
+        <uri>rbxassetid://119253203008761</uri>
+      </Content>
+      <Content name="NormalMapContent">
+        <uri>rbxassetid://104760955843533</uri>
+      </Content>
+      <Content name="RoughnessMapContent">
+        <uri>rbxassetid://105117138025158</uri>
+      </Content>
+      <bool name="DefinesCapabilities">false</bool>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
+      <int64 name="SourceAssetId">-1</int64>
+      <float name="StudsPerTile">5</float>
+      <BinaryString name="Tags"></BinaryString>
+      <Content name="TexturePackContent">
+        <uri>rbxassetid://132567865224367</uri>
+      </Content>
+    </Properties>
+  </Item>
+</roblox>

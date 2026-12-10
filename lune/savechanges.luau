@@ -1,228 +1,125 @@
---[[
-  Place Extractor Script
-  Reads a Roblox place file (`.rbxl`) and a `structure.json` manifest.
-  It finds the instances specified in the manifest within the place file
-  and serializes them back into individual .rbxm/.rbxmx model files.
-]]
-
--- Required modules
+-- Export the manifest's editable assets from a Studio place save.
 local fs = require("@lune/fs")
+local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 local serde = require("@lune/serde")
 local shared = require("./_shared")
 
---------------------------------------------------------------------------------
--- Configuration
---------------------------------------------------------------------------------
-local CONFIG = {
-	-- Enable/disable debug messages
-	Debug = true,
+type AssetNode = shared.InstanceProps
+type Instance = roblox.Instance
 
-	-- Path to the structure manifest file
-	ManifestPath = "./lune/structure.json",
+local pending: { [string]: string } = {}
+local activePaths: { [string]: boolean } = {}
+local managedFolders: { string } = {}
 
-	-- Path to the input .rbxl file from which models will be extracted
-	InputPath = "place.rbxl",
-}
-
---------------------------------------------------------------------------------
--- State and Helper Functions
---------------------------------------------------------------------------------
-local missingInstances = {}
-local criticalErrors = shared.criticalErrors
-
-local function debugLog(message, depth)
-	if CONFIG.Debug then
-		shared.log(`[DEBUG] {string.rep("  ", depth or 0)}{message}`)
-	end
-end
-
-local function log(message: string, depth: number?)
-	shared.log(`{string.rep("  ", depth or 0)}{message}`)
-end
-
--- Utility to create the directory in which the file should reside
-local function ensureDirectoryExists(filePath)
-	-- Extract the directory path from the full file path
-	local dirPath = filePath:match("(.+)/")
-	if dirPath then
-		-- fs.writeDir creates the directory if it does not exist, and does nothing if it already exists.
-		fs.writeDir(dirPath)
-	end
-end
-
-
--- Saves a single Instance to a file, automatically determining the format (binary or XML)
-local function saveInstanceToFile(instance, filePath, depth)
-	-- Check the file extension to determine if XML format should be used
-	local isXml = filePath:lower():match("%.rbxmx$")
-
-	if isXml then
-		debugLog(`Serializing {shared.colors.BLUE}{instance:GetFullName()}{shared.colors.RESET} to {shared.colors.LIME}{filePath}{shared.colors.RESET} (XML format)`, depth)
-	else
-		debugLog(`Serializing {shared.colors.BLUE}{instance:GetFullName()}{shared.colors.RESET} to {shared.colors.LIME}{filePath}{shared.colors.RESET} (binary format)`, depth)
+local function queueExport(instance: Instance, path: string, propertiesOnly: boolean?)
+	local projectInstance = instance
+	if propertiesOnly then
+		projectInstance = instance:Clone()
+		projectInstance:ClearAllChildren()
 	end
 
-	ensureDirectoryExists(filePath)
-
-	if instance:IsA("Model") and instance.PrimaryPart then
-		instance.WorldPivotData = nil
+	-- A model with a PrimaryPart takes its pivot from that part.
+	if projectInstance:IsA("Model") and projectInstance.PrimaryPart then
+		projectInstance.WorldPivotData = nil
 	end
-
-	for _, child in ipairs(instance:GetDescendants()) do
+	for _, child in projectInstance:GetDescendants() do
 		if child:IsA("Model") and child.PrimaryPart then
 			child.WorldPivotData = nil
 		end
 	end
 
-	-- roblox.serializeModel expects a table of instances.
-	-- If isXml is true, XML format will be used, otherwise binary.
-	local success, data = shared.protectedCall(
-		roblox.serializeModel,
-		"Failed to serialize instance " .. instance:GetFullName(),
-		{ instance },
-		isXml
-	)
-	if not success then return false end
-
-	success, _ = shared.protectedCall(fs.writeFile, "Failed to write file " .. filePath, filePath, data)
-	return success
+	local pathKey = path:lower()
+	assert(not activePaths[pathKey], "Multiple assets map to " .. path)
+	pending[path] = roblox.serializeModel({ projectInstance }, path:match("%.rbxmx$") ~= nil)
+	activePaths[pathKey] = true
+	if propertiesOnly then projectInstance:Destroy() end
 end
 
-type InstanceProps = shared.InstanceProps
-type Manifest = shared.Manifest;
-
-local function saveProps(instance: Instance, filePath: string, depth: number)
-	local clone = instance:Clone();
-	clone:ClearAllChildren()
-	saveInstanceToFile(clone, filePath, depth + 1)
-	clone:Destroy()
-end
-
-local function processNode(name: string, node: InstanceProps, parentInstance: roblox.Instance, depth: number)
-	debugLog(`Looking for instance {shared.colors.BLUE}{name}{shared.colors.RESET} in {shared.colors.LIME}{parentInstance:GetFullName()}`, depth)
-
-	local childInstance;
-	if parentInstance:IsA("DataModel") then
-		childInstance = (parentInstance :: roblox.DataModel):GetService(name)
-	else
-		childInstance = parentInstance:FindFirstChild(name)
+local function queueFolder(container: Instance, path: string)
+	local children = container:GetChildren()
+	local names = {}
+	for index, child in children do
+		names[index] = shared.encodeAssetName(child.Name)
 	end
 
-	if not childInstance then
-		local fullPath = parentInstance:GetFullName() .. "." .. name
-		shared.warn(`Could not find instance {fullPath}`, depth)
-		table.insert(missingInstances, fullPath)
+	local totals, used = {}, {}
+	for _, name in names do
+		local key = name:lower()
+		totals[key] = (totals[key] or 0) + 1
+	end
+
+	for index, child in children do
+		local name = names[index]
+		local key = name:lower()
+		if totals[key] > 1 then
+			used[key] = (used[key] or 0) + 1
+			queueExport(child, path .. "/" .. name .. "~" .. used[key] .. ".rbxmx")
+		elseif child:IsA("Folder") and #child:GetChildren() > 0 and next(child:GetAttributes()) == nil and #child:GetTags() == 0 then
+			-- Directories and model files can share a stem. Encode directory dots to avoid collisions.
+			local directory = name:gsub("%.", "%%2E")
+			queueFolder(child, path .. "/" .. directory)
+		else
+			queueExport(child, path .. "/" .. name .. ".rbxmx")
+		end
+	end
+end
+
+local function queueNode(parent: Instance, name: string, node: AssetNode)
+	local instance = parent:FindFirstChild(name)
+	assert(instance, "Missing required instance " .. parent:GetFullName() .. "." .. name)
+
+	if node.kind then
+		local folder = node.kind
+		table.insert(managedFolders, folder.root)
+		queueFolder(instance, folder.root)
+		if folder.props then queueExport(instance, folder.props, true) end
 		return
 	end
 
-	if node.kind then
-		if node.kind.kind == 'folder' then
-			if fs.isDir(node.kind.root) then
-				fs.removeDir(node.kind.root)
-			end
-
-			local root = #childInstance:GetFullName() + 1;
-			local function processFoldered(parentInstance: roblox.Instance, depth: number)
-				if parentInstance:IsA("Folder") or (node.kind.realtype and parentInstance:IsA(node.kind.realtype)) then
-					for i, v in parentInstance:GetChildren() do
-						processFoldered(v, depth + 1)
-					end
-				else
-					saveInstanceToFile(parentInstance, node.kind.root .. '/' .. parentInstance:GetFullName():sub(root):gsub("%.", "/") .. '.rbxmx', depth + 1)
-				end
-			end
-
-			processFoldered(childInstance, depth)
-
-			if node.kind.props then
-				saveProps(childInstance, node.kind.props, depth)
-			end
-			return
-		end
+	if node.path then queueExport(instance, node.path, node.children ~= nil) end
+	for childName, childNode in node.children or {} do
+		queueNode(instance, childName, childNode)
 	end
+end
 
-	if node.path then
-		-- if has both path and children, save only properties
-		if node.children then
-			saveProps(childInstance, node.path, depth)
-		else
-			saveInstanceToFile(childInstance, node.path, depth + 1)
-		end
-	end
-	if node.children then
-		for k, v in pairs(node.children) do
-			processNode(k, v, childInstance, depth + 1)
+local function pruneModels(root: string)
+	for _, entry in fs.readDir(root) do
+		local path = root .. "/" .. entry
+		if fs.isDir(path) then
+			pruneModels(path)
+			if #fs.readDir(path) == 0 then fs.removeDir(path) end
+		elseif entry:lower():match("%.rbxmx?$") and not activePaths[path:lower()] then
+			fs.removeFile(path)
+			print("Removed " .. path)
 		end
 	end
 end
 
 local function main()
-	debugLog("Starting place extraction process...")
+	local source = process.args[1] or "place.rbxl"
+	local manifest = serde.decode("json", fs.readFile("./lune/structure.json")) :: shared.Manifest
+	local dataModel = roblox.deserializePlace(fs.readFile(source))
 
-	-- 1. Reading and parsing the manifest
-	debugLog("Reading manifest from: " .. CONFIG.ManifestPath)
-	local manifestJson, readErr = fs.readFile(CONFIG.ManifestPath)
-	if not manifestJson then
-		shared.logError("Failed to read manifest file '" .. CONFIG.ManifestPath .. "': " .. tostring(readErr))
-		return false
+	-- A missing instance or serialization failure must leave existing source assets intact.
+	for name, node in manifest.game do
+		queueNode(dataModel, name, node)
 	end
 
-	local success, manifest: Manifest = shared.protectedCall(serde.decode, "Failed to parse manifest JSON", "json", manifestJson)
-	if not success then return false end
-	debugLog("Manifest parsed successfully.")
-
-	-- 2. Reading and deserializing the .rbxl file
-	debugLog("Reading place file from: " .. CONFIG.InputPath)
-	local placeData, readErr2 = fs.readFile(CONFIG.InputPath)
-	if not placeData then
-		shared.logError("Failed to read place file '" .. CONFIG.InputPath .. "': " .. tostring(readErr2))
-		return false
+	local written = 0
+	for path, data in pending do
+		if not fs.isFile(path) or fs.readFile(path) ~= data then
+			fs.writeDir(path:match("^(.+)/"))
+			fs.writeFile(path, data)
+			written += 1
+		end
 	end
-
-	local success2, dataModel = shared.protectedCall(roblox.deserializePlace, "Failed to deserialize place file", placeData)
-	if not success2 then return false end
-	debugLog("Place file deserialized successfully.")
-
-	-- 3. Traversing the manifest and exporting models
-	debugLog("Starting instance export based on manifest...")
-	for name, props in pairs(manifest.game) do
-		processNode(name, props, dataModel, 0)
+	for _, root in managedFolders do
+		if not fs.isDir(root) then fs.writeDir(root) end
+		pruneModels(root)
 	end
-
-	return #criticalErrors == 0
+	print("Saved " .. written .. " changed model files from " .. source)
 end
 
---------------------------------------------------------------------------------
--- Script Execution and Final Report
---------------------------------------------------------------------------------
-log("--- Starting Extraction ---")
-local extractionSuccessful = shared.protectedCall(main, "Main extraction function failed unexpectedly")
-
-log("\n--- Extraction Summary ---")
-if #missingInstances > 0 then
-	log(`{shared.colors.RED}The following instances were NOT found in the place file (and were not exported):`)
-	for _, path in ipairs(missingInstances) do
-		log(`{shared.colors.RED}  - {path}`)
-	end
-else
-	log(`{shared.colors.LIME}All instances from the manifest were found in the place file.`)
-end
-
-if #criticalErrors > 0 then
-	log(`\n{shared.colors.RED}Critical errors occurred during extraction:`)
-	for i, err in ipairs(criticalErrors) do
-		log(shared.colors.LIME .. string.format("  %d. %s", i, err))
-	end
-end
-
-if extractionSuccessful and #criticalErrors == 0 then
-	if #missingInstances > 0 then
-		log(`\n{shared.colors.YELLOW}Extraction completed with warnings (some instances were missing).`)
-	else
-		log(`\n{shared.colors.LIME}Extraction completed successfully!`)
-	end
-else
-	log(`\n{shared.colors.RED}Extraction failed due to critical errors.`)
-end
-log("--- End of Extraction Summary ---")
+local success = shared.protectedCall(main, "Asset export failed")
+if not success then process.exit(1) end

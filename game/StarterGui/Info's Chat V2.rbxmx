@@ -8,6 +8,7 @@
       <bool name="ClipToDeviceSafeArea">true</bool>
       <int name="DisplayOrder">0</int>
       <bool name="Enabled">false</bool>
+      <token name="InputSinkEnabled">0</token>
       <bool name="ResetOnSpawn">true</bool>
       <Ref name="RootLocalizationTable">null</Ref>
       <token name="SafeAreaCompatibility">1</token>
@@ -18,6 +19,8 @@
       <token name="SelectionBehaviorRight">0</token>
       <token name="SelectionBehaviorUp">0</token>
       <bool name="SelectionGroup">false</bool>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
       <int64 name="SourceAssetId">132381251689274</int64>
       <BinaryString name="Tags"></BinaryString>
       <token name="ZIndexBehavior">1</token>
@@ -49,7 +52,6 @@
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="ClipsDescendants">false</bool>
         <bool name="Draggable">false</bool>
-        <token name="InputSink">0</token>
         <bool name="Interactable">true</bool>
         <int name="LayoutOrder">0</int>
         <Ref name="NextSelectionDown">null</Ref>
@@ -73,6 +75,9 @@
         <bool name="SelectionGroup">false</bool>
         <Ref name="SelectionImageObject">null</Ref>
         <int name="SelectionOrder">0</int>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <token name="Sink">0</token>
         <UDim2 name="Size">
           <XS>0.25247982</XS>
           <XO>0</XO>
@@ -125,7 +130,6 @@
             </CachedFaceId>
           </Font>
           <Ref name="HoverHapticEffect">null</Ref>
-          <token name="InputSink">0</token>
           <bool name="Interactable">true</bool>
           <int name="LayoutOrder">0</int>
           <float name="LineHeight">1</float>
@@ -158,6 +162,9 @@
           <bool name="SelectionGroup">false</bool>
           <Ref name="SelectionImageObject">null</Ref>
           <int name="SelectionOrder">0</int>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <token name="Sink">1</token>
           <UDim2 name="Size">
             <XS>0.1694021</XS>
             <XO>0</XO>
@@ -205,6 +212,8 @@
             </UDim>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <UDim name="TopLeftRadius">
@@ -236,6 +245,8 @@
             <bool name="Enabled">true</bool>
             <token name="LineJoinMode">0</token>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <token name="StrokeSizingMode">0</token>
             <BinaryString name="Tags"></BinaryString>
@@ -258,6 +269,8 @@
               <Y>20</Y>
             </Vector2>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
           </Properties>
@@ -302,7 +315,6 @@
             </CachedFaceId>
           </Font>
           <Ref name="HoverHapticEffect">null</Ref>
-          <token name="InputSink">0</token>
           <bool name="Interactable">true</bool>
           <int name="LayoutOrder">0</int>
           <float name="LineHeight">1</float>
@@ -335,6 +347,9 @@
           <bool name="SelectionGroup">false</bool>
           <Ref name="SelectionImageObject">null</Ref>
           <int name="SelectionOrder">0</int>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <token name="Sink">1</token>
           <UDim2 name="Size">
             <XS>0.1694021</XS>
             <XO>0</XO>
@@ -382,6 +397,8 @@
             </UDim>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <UDim name="TopLeftRadius">
@@ -413,6 +430,8 @@
             <bool name="Enabled">true</bool>
             <token name="LineJoinMode">0</token>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <token name="StrokeSizingMode">0</token>
             <BinaryString name="Tags"></BinaryString>
@@ -435,6 +454,8 @@
               <Y>20</Y>
             </Vector2>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
           </Properties>
@@ -483,7 +504,6 @@
           <bool name="Draggable">false</bool>
           <token name="ElasticBehavior">0</token>
           <token name="HorizontalScrollBarInset">0</token>
-          <token name="InputSink">0</token>
           <bool name="Interactable">true</bool>
           <int name="LayoutOrder">0</int>
           <Content name="MidImageContent">
@@ -519,6 +539,9 @@
           <bool name="SelectionGroup">true</bool>
           <Ref name="SelectionImageObject">null</Ref>
           <int name="SelectionOrder">0</int>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <token name="Sink">0</token>
           <UDim2 name="Size">
             <XS>1.004141</XS>
             <XO>0</XO>
@@ -550,6 +573,8 @@
               <O>0</O>
             </UDim>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <token name="SortOrder">2</token>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
@@ -572,6 +597,8 @@
             </UDim>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <UDim name="TopLeftRadius">
@@ -603,6 +630,8 @@
             <bool name="Enabled">true</bool>
             <token name="LineJoinMode">0</token>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <token name="StrokeSizingMode">0</token>
             <BinaryString name="Tags"></BinaryString>
@@ -645,7 +674,6 @@
               <Weight>400</Weight>
               <Style>Normal</Style>
             </Font>
-            <token name="InputSink">0</token>
             <bool name="Interactable">true</bool>
             <int name="LayoutOrder">0</int>
             <float name="LineHeight">1</float>
@@ -675,6 +703,9 @@
             <bool name="SelectionGroup">false</bool>
             <Ref name="SelectionImageObject">null</Ref>
             <int name="SelectionOrder">0</int>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
+            <token name="Sink">0</token>
             <UDim2 name="Size">
               <XS>0.99999976</XS>
               <XO>0</XO>
@@ -747,7 +778,6 @@
               <url>rbxasset://fonts/SourceSansPro-Regular.ttf</url>
             </CachedFaceId>
           </Font>
-          <token name="InputSink">0</token>
           <bool name="Interactable">true</bool>
           <int name="LayoutOrder">0</int>
           <float name="LineHeight">1</float>
@@ -784,7 +814,10 @@
           <bool name="SelectionGroup">false</bool>
           <Ref name="SelectionImageObject">null</Ref>
           <int name="SelectionOrder">0</int>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <bool name="ShowNativeInput">true</bool>
+          <token name="Sink">1</token>
           <UDim2 name="Size">
             <XS>1.0008745</XS>
             <XO>0</XO>
@@ -832,6 +865,8 @@
             </UDim>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <UDim name="TopLeftRadius">
@@ -863,6 +898,8 @@
             <bool name="Enabled">true</bool>
             <token name="LineJoinMode">0</token>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <token name="StrokeSizingMode">0</token>
             <BinaryString name="Tags"></BinaryString>
@@ -911,7 +948,6 @@
             </CachedFaceId>
           </Font>
           <Ref name="HoverHapticEffect">null</Ref>
-          <token name="InputSink">0</token>
           <bool name="Interactable">true</bool>
           <int name="LayoutOrder">0</int>
           <float name="LineHeight">1</float>
@@ -944,6 +980,9 @@
           <bool name="SelectionGroup">false</bool>
           <Ref name="SelectionImageObject">null</Ref>
           <int name="SelectionOrder">0</int>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <token name="Sink">1</token>
           <UDim2 name="Size">
             <XS>0.1694021</XS>
             <XO>0</XO>
@@ -991,6 +1030,8 @@
             </UDim>
             <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
             <UDim name="TopLeftRadius">
@@ -1022,6 +1063,8 @@
             <bool name="Enabled">true</bool>
             <token name="LineJoinMode">0</token>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <token name="StrokeSizingMode">0</token>
             <BinaryString name="Tags"></BinaryString>
@@ -1044,6 +1087,8 @@
               <Y>20</Y>
             </Vector2>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <int64 name="SourceAssetId">-1</int64>
             <BinaryString name="Tags"></BinaryString>
           </Properties>
@@ -1096,6 +1141,7 @@
           <Ref name="ReferenceUIInstance">null</Ref>
           <token name="ResponseStyle">0</token>
           <bool name="DefinesCapabilities">false</bool>
+          <bool name="Selectable">true</bool>
           <UDim2 name="SelectionModeDragSpeed">
             <XS>0</XS>
             <XO>300</XO>
@@ -1103,6 +1149,8 @@
             <YO>300</YO>
           </UDim2>
           <float name="SelectionModeRotateSpeed">90</float>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
           <token name="UIDragSpeedAxisMapping">0</token>
@@ -1122,6 +1170,8 @@
             <Y>75</Y>
           </Vector2>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <int64 name="SourceAssetId">-1</int64>
           <BinaryString name="Tags"></BinaryString>
         </Properties>
@@ -1154,7 +1204,6 @@
         <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
         <bool name="ClipsDescendants">false</bool>
         <bool name="Draggable">false</bool>
-        <token name="InputSink">0</token>
         <bool name="Interactable">true</bool>
         <int name="LayoutOrder">0</int>
         <Ref name="NextSelectionDown">null</Ref>
@@ -1178,6 +1227,9 @@
         <bool name="SelectionGroup">false</bool>
         <Ref name="SelectionImageObject">null</Ref>
         <int name="SelectionOrder">0</int>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <token name="Sink">0</token>
         <UDim2 name="Size">
           <XS>1</XS>
           <XO>0</XO>

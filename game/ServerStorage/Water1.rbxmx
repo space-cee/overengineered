@@ -1,0 +1,47 @@
+<roblox version="4">
+  <Item class="MaterialVariant" referent="0">
+    <Properties>
+      <string name="Name">Water1</string>
+      <token name="AlphaMode">3</token>
+      <BinaryString name="AttributesSerialize"></BinaryString>
+      <token name="BaseMaterial">1536</token>
+      <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+      <Content name="ColorMapContent">
+        <null>
+        </null>
+      </Content>
+      <PhysicalProperties name="CustomPhysicalProperties">
+        <CustomPhysics>false</CustomPhysics>
+      </PhysicalProperties>
+      <Content name="EmissiveMaskContent">
+        <null>
+        </null>
+      </Content>
+      <float name="EmissiveStrength">1</float>
+      <Color3 name="EmissiveTint">
+        <R>1</R>
+        <G>1</G>
+        <B>1</B>
+      </Color3>
+      <token name="MaterialPattern">1</token>
+      <Content name="MetalnessMapContent">
+        <uri>rbxassetid://94875452758346</uri>
+      </Content>
+      <Content name="NormalMapContent">
+        <uri>rbxassetid://122463093387256</uri>
+      </Content>
+      <Content name="RoughnessMapContent">
+        <uri>rbxassetid://129797652087093</uri>
+      </Content>
+      <bool name="DefinesCapabilities">false</bool>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
+      <int64 name="SourceAssetId">-1</int64>
+      <float name="StudsPerTile">50</float>
+      <BinaryString name="Tags"></BinaryString>
+      <Content name="TexturePackContent">
+        <uri>rbxassetid://135059453470081</uri>
+      </Content>
+    </Properties>
+  </Item>
+</roblox>

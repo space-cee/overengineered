@@ -227,6 +227,11 @@ joinPrivateButton.Parent = otherScroll
 Instance.new("UICorner", joinPrivateButton)
 
 joinPrivateButton.MouseButton1Click:Connect(function()
+    if game.PlaceId == 0 then
+        statusLabel.Text = "Private servers require a published place"
+        return
+    end
+
     local code = codeBox.Text
 
     if code and code ~= "" then

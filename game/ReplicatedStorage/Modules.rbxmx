@@ -4,7 +4,18 @@
       <string name="Name">Modules</string>
       <BinaryString name="AttributesSerialize"></BinaryString>
       <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+      <Content name="ExplorerIconContent">
+        <null>
+        </null>
+      </Content>
+      <Color3 name="IconTint">
+        <R>0</R>
+        <G>0</G>
+        <B>0</B>
+      </Color3>
       <bool name="DefinesCapabilities">false</bool>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
       <int64 name="SourceAssetId">-1</int64>
       <BinaryString name="Tags"></BinaryString>
     </Properties>
@@ -18,6 +29,8 @@
           </null>
         </ContentId>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <string name="Source"><![CDATA[local types = require(script.types)
 local utility = require(script.utility)
 local theme = require(script.theme)
@@ -398,6 +411,8 @@ return Highlighter
             </null>
           </ContentId>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <string name="Source"><![CDATA[--[=[
 	Lexical scanner for creating a sequence of tokens from Lua source code.
 	This is a heavily modified and Roblox-optimized version of
@@ -504,6 +519,8 @@ end
 
 function lexer.scan(s: string)
 	local index = 1
+	local bracketDepth = 0
+	local declaringFunction = false
 	local size = #s
 	local previousContent1, previousContent2, previousContent3, previousToken = "", "", "", ""
 
@@ -591,6 +608,37 @@ function lexer.scan(s: string)
 								isString = true
 							end
 						end
+					end
+				end
+
+				-- Additional Lua editor color categories.
+				local cleanContent = string.gsub(content, Cleaner, "")
+				if rawToken == "var" then
+					if cleanContent == "local" then
+						processedToken = "declaration"
+					elseif cleanContent == "function" then
+						processedToken = "keyword"
+						declaringFunction = true
+					elseif cleanContent == "and" or cleanContent == "or" or cleanContent == "not" then
+						processedToken = "operator"
+					elseif not lua_keyword[cleanContent] then
+						local remainder = string.sub(s, index)
+						if string.find(remainder, "^%s*%(") then
+							processedToken = if declaringFunction then "functionDeclaration" else "builtin"
+						elseif string.find(previousContent1, "[%.:][%s%c]*$") and previousToken ~= "comment" then
+							processedToken = "property"
+						elseif processedToken == "builtin" and lua_libraries[cleanContent] then
+							processedToken = "iden"
+						end
+					end
+				elseif rawToken == "operator" then
+					if cleanContent == "(" or cleanContent == "[" or cleanContent == "{" then
+						processedToken = "bracket" .. tostring(bracketDepth % 3 + 1)
+						bracketDepth += 1
+						declaringFunction = false
+					elseif cleanContent == ")" or cleanContent == "]" or cleanContent == "}" then
+						bracketDepth = math.max(0, bracketDepth - 1)
+						processedToken = "bracket" .. tostring(bracketDepth % 3 + 1)
 					end
 				end
 
@@ -737,6 +785,8 @@ return lexer
               </null>
             </ContentId>
             <bool name="DefinesCapabilities">false</bool>
+            <BinaryString name="SerializedOverrides">
+            </BinaryString>
             <string name="Source"><![CDATA[local language = {
 	keyword = {
 		["and"] = "keyword",
@@ -1292,18 +1342,28 @@ return language
             </null>
           </ContentId>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <string name="Source"><![CDATA[local DEFAULT_TOKEN_COLORS = {
 	["background"] = Color3.fromRGB(47, 47, 47),
-	["iden"] = Color3.fromRGB(234, 234, 234),
-	["keyword"] = Color3.fromRGB(215, 174, 255),
-	["builtin"] = Color3.fromRGB(131, 206, 255),
-	["string"] = Color3.fromRGB(196, 255, 193),
-	["number"] = Color3.fromRGB(255, 125, 125),
-	["comment"] = Color3.fromRGB(140, 140, 155),
-	["operator"] = Color3.fromRGB(255, 239, 148),
-	["custom"] = Color3.fromRGB(119, 122, 255),
-}
 
+	["iden"] = Color3.fromHex("D4D4D4"),
+	["declaration"] = Color3.fromHex("FF7B72"),
+	["keyword"] = Color3.fromHex("C586C0"),
+	["functionDeclaration"] = Color3.fromHex("D2A8FF"),
+	["builtin"] = Color3.fromHex("DCDCAA"),
+	["property"] = Color3.fromHex("4EC9B0"),
+	["string"] = Color3.fromHex("9CDCFE"),
+	["number"] = Color3.fromHex("B5CEA8"),
+	["comment"] = Color3.fromHex("9B9B9B"),
+	["operator"] = Color3.fromHex("D4D4D4"),
+	["custom"] = Color3.fromHex("FFFFFF"),
+
+	["bracket1"] = Color3.fromHex("FFD700"),
+	["bracket2"] = Color3.fromHex("DA70D6"),
+	["bracket3"] = Color3.fromHex("179FFF"),
+	
+}
 local types = require(script.Parent.types)
 
 local Theme = {
@@ -1377,6 +1437,8 @@ return Theme
             </null>
           </ContentId>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <string name="Source"><![CDATA[export type TextObject = TextLabel | TextBox
 
 export type TokenName =
@@ -1446,6 +1508,8 @@ return nil
             </null>
           </ContentId>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <string name="Source"><![CDATA[local types = require(script.Parent.types)
 
 local Utility = {}
@@ -1513,6 +1577,8 @@ return Utility
           </null>
         </ContentId>
         <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
         <string name="Source"><![CDATA[--!nocheck
 --[[
 	vLuau - Similar to vLua but has Fully Luau Support (by gh:kosuke14)
@@ -1620,6 +1686,8 @@ return setmetatable({
             </null>
           </ContentId>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <string name="Source">--!optimize 2
 --!native
 -- // Environment changes in the VM are not supposed to alter the behaviour of the VM so we localise globals beforehand
@@ -3035,6 +3103,8 @@ return {
             </null>
           </ContentId>
           <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
           <string name="Source"><![CDATA[--!optimize 2
 --// LuauCeption - Compiler Variant
 --// Built from Luau 0.700 (3e1c94ec2c1a077497b7ac21f580745c7aeeefae)

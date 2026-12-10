@@ -3,12 +3,6 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ConfigService = game:GetService("ConfigService")
 
-local config = ConfigService:GetConfigAsync()
-local AWMS_ENDPOINT = "awms_endpoint"
-local awms_endpoint = config:GetValue(AWMS_ENDPOINT)
-local LOCAL_ENDPOINT = "local_endpoint"
-local local_endpoint = config:GetValue(LOCAL_ENDPOINT)
-
 local AI_ASLEEP_MESSAGE = "AI is asleep"
 
 local Remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -19,6 +13,22 @@ if not rf then
     rf.Name = "AiChatRF"
     rf.Parent = Remotes
 end
+
+rf.OnServerInvoke = function()
+    return AI_ASLEEP_MESSAGE
+end
+
+if game.GameId == 0 then return end
+
+local configLoaded, config = pcall(function()
+    return ConfigService:GetConfigAsync()
+end)
+if not configLoaded then
+    warn("AI chat configuration is unavailable")
+    return
+end
+local awms_endpoint = config:GetValue("awms_endpoint")
+local local_endpoint = config:GetValue("local_endpoint")
 
 local activeRequests = {}
 local lastRequestTime = {}

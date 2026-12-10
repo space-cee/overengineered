@@ -1,0 +1,291 @@
+<roblox version="4">
+  <Item class="AvatarSettings" referent="0">
+    <Properties>
+      <string name="Name">AvatarSettings</string>
+      <BinaryString name="AttributesSerialize"></BinaryString>
+      <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+      <int name="RulesSchemaVersion">3</int>
+      <bool name="DefinesCapabilities">false</bool>
+      <BinaryString name="SerializedOverrides">
+      </BinaryString>
+      <int64 name="SourceAssetId">-1</int64>
+      <BinaryString name="Tags"></BinaryString>
+    </Properties>
+    <Item class="AvatarRules" referent="1">
+      <Properties>
+        <string name="Name">DefaultAvatarRules</string>
+        <BinaryString name="AttributesSerialize"></BinaryString>
+        <token name="AvatarType">2</token>
+        <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+        <bool name="DefinesCapabilities">false</bool>
+        <BinaryString name="SerializedOverrides">
+        </BinaryString>
+        <int64 name="SourceAssetId">-1</int64>
+        <BinaryString name="Tags"></BinaryString>
+      </Properties>
+      <Item class="AvatarBodyRules" referent="2">
+        <Properties>
+          <string name="Name">AvatarBodyRules</string>
+          <token name="AppearanceMode">0</token>
+          <BinaryString name="AttributesSerialize"></BinaryString>
+          <token name="AvatarType">2</token>
+          <token name="BuildMode">0</token>
+          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+          <int64 name="CustomBodyBundleId">0</int64>
+          <token name="CustomBodyType">0</token>
+          <NumberRange name="CustomBodyTypeScale">0 1 </NumberRange>
+          <NumberRange name="CustomBuildBodyType">0 1 </NumberRange>
+          <NumberRange name="CustomBuildHead">0.95 1 </NumberRange>
+          <NumberRange name="CustomBuildHeight">0.9 1.05 </NumberRange>
+          <NumberRange name="CustomBuildProportions">0 1 </NumberRange>
+          <NumberRange name="CustomBuildWidth">0.7 1 </NumberRange>
+          <bool name="CustomEyebrowEnabled">false</bool>
+          <int64 name="CustomEyebrowId">0</int64>
+          <bool name="CustomEyelashEnabled">false</bool>
+          <int64 name="CustomEyelashId">0</int64>
+          <bool name="CustomFaceEnabled">false</bool>
+          <int64 name="CustomFaceId">0</int64>
+          <bool name="CustomHeadEnabled">false</bool>
+          <int64 name="CustomHeadId">0</int64>
+          <NumberRange name="CustomHeadScale">0.95 1 </NumberRange>
+          <NumberRange name="CustomHeight">5.5 5.5 </NumberRange>
+          <NumberRange name="CustomHeightScale">0.9 1.05 </NumberRange>
+          <bool name="CustomLeftArmEnabled">false</bool>
+          <int64 name="CustomLeftArmId">0</int64>
+          <bool name="CustomLeftLegEnabled">false</bool>
+          <int64 name="CustomLeftLegId">0</int64>
+          <bool name="CustomMoodEnabled">false</bool>
+          <int64 name="CustomMoodId">0</int64>
+          <NumberRange name="CustomProportionsScale">0 1 </NumberRange>
+          <bool name="CustomRightArmEnabled">false</bool>
+          <int64 name="CustomRightArmId">0</int64>
+          <bool name="CustomRightLegEnabled">false</bool>
+          <int64 name="CustomRightLegId">0</int64>
+          <bool name="CustomTorsoEnabled">false</bool>
+          <int64 name="CustomTorsoId">0</int64>
+          <NumberRange name="CustomWidthScale">0.7 1 </NumberRange>
+          <NumberRange name="CustomWorldHeight">5.5 5.5 </NumberRange>
+          <int64 name="HeadOverrideStorage">-1</int64>
+          <bool name="KeepPlayerHead">true</bool>
+          <int64 name="LeftArmOverrideStorage">-1</int64>
+          <int64 name="LeftLegOverrideStorage">-1</int64>
+          <int64 name="RightArmOverrideStorage">-1</int64>
+          <int64 name="RightLegOverrideStorage">-1</int64>
+          <bool name="DefinesCapabilities">false</bool>
+          <token name="ScaleMode">0</token>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <int64 name="SourceAssetId">-1</int64>
+          <BinaryString name="Tags"></BinaryString>
+          <int64 name="TorsoOverrideStorage">-1</int64>
+        </Properties>
+      </Item>
+      <Item class="AvatarCollisionRules" referent="3">
+        <Properties>
+          <string name="Name">AvatarCollisionRules</string>
+          <BinaryString name="AttributesSerialize"></BinaryString>
+          <bool name="BodyPartsCollidableOnDeath">true</bool>
+          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+          <token name="CollisionMode">0</token>
+          <Vector3 name="HitboxSize">
+            <X>2</X>
+            <Y>5.5</Y>
+            <Z>1</Z>
+          </Vector3>
+          <token name="LegacyCollisionMode">1</token>
+          <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <Vector3 name="SingleColliderSize">
+            <X>2</X>
+            <Y>3</Y>
+            <Z>1</Z>
+          </Vector3>
+          <int64 name="SourceAssetId">-1</int64>
+          <BinaryString name="Tags"></BinaryString>
+          <token name="TouchAndQueryDetectionMode">0</token>
+        </Properties>
+      </Item>
+      <Item class="AvatarAbilityRules" referent="4">
+        <Properties>
+          <string name="Name">AvatarAbilityRules</string>
+          <BinaryString name="AttributesSerialize"></BinaryString>
+          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+          <token name="CharacterControllerMode">0</token>
+          <bool name="EnableClimbing">true</bool>
+          <bool name="EnableCrouching">true</bool>
+          <bool name="EnableFallingDown">true</bool>
+          <bool name="EnableGettingUp">true</bool>
+          <bool name="EnableHolding">true</bool>
+          <bool name="EnableJumping">true</bool>
+          <bool name="EnableReaching">true</bool>
+          <bool name="EnableRunning">true</bool>
+          <bool name="EnableSitting">true</bool>
+          <bool name="EnableSprinting">true</bool>
+          <bool name="EnableSwimming">true</bool>
+          <bool name="EnableTurning">true</bool>
+          <bool name="HighFidelityMotionEnabled">false</bool>
+          <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <int64 name="SourceAssetId">-1</int64>
+          <BinaryString name="Tags"></BinaryString>
+        </Properties>
+      </Item>
+      <Item class="AvatarAnimationRules" referent="5">
+        <Properties>
+          <string name="Name">AvatarAnimationRules</string>
+          <token name="AnimationClipsMode">0</token>
+          <token name="AnimationPacksMode">0</token>
+          <BinaryString name="AttributesSerialize"></BinaryString>
+          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+          <int64 name="CheerEmoteOverride">-1</int64>
+          <int64 name="ClimbAnimationOverrideStorage">-1</int64>
+          <bool name="CustomClimbAnimationEnabled">false</bool>
+          <int64 name="CustomClimbAnimationId">0</int64>
+          <bool name="CustomFallAnimationEnabled">false</bool>
+          <int64 name="CustomFallAnimationId">0</int64>
+          <bool name="CustomIdleAlt1AnimationEnabled">false</bool>
+          <int64 name="CustomIdleAlt1AnimationId">0</int64>
+          <bool name="CustomIdleAlt2AnimationEnabled">false</bool>
+          <int64 name="CustomIdleAlt2AnimationId">0</int64>
+          <bool name="CustomIdleAnimationEnabled">false</bool>
+          <int64 name="CustomIdleAnimationId">0</int64>
+          <bool name="CustomJumpAnimationEnabled">false</bool>
+          <int64 name="CustomJumpAnimationId">0</int64>
+          <bool name="CustomRunAnimationEnabled">false</bool>
+          <int64 name="CustomRunAnimationId">0</int64>
+          <bool name="CustomSwimAnimationEnabled">false</bool>
+          <int64 name="CustomSwimAnimationId">0</int64>
+          <bool name="CustomSwimIdleAnimationEnabled">false</bool>
+          <int64 name="CustomSwimIdleAnimationId">0</int64>
+          <bool name="CustomWalkAnimationEnabled">false</bool>
+          <int64 name="CustomWalkAnimationId">0</int64>
+          <int64 name="Dance2EmoteOverride">-1</int64>
+          <int64 name="Dance3EmoteOverride">-1</int64>
+          <int64 name="DanceEmoteOverride">-1</int64>
+          <int64 name="FallAnimationOverrideStorage">-1</int64>
+          <int64 name="IdleAltAnimationOverrideStorage">-1</int64>
+          <int64 name="IdleAnimationOverrideStorage">-1</int64>
+          <int64 name="JumpAnimationOverrideStorage">-1</int64>
+          <int64 name="LaughEmoteOverride">-1</int64>
+          <int64 name="MoodAnimationOverrideStorage">-1</int64>
+          <int64 name="PointEmoteOverride">-1</int64>
+          <int64 name="RunAnimationOverrideStorage">-1</int64>
+          <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <int64 name="SourceAssetId">-1</int64>
+          <int64 name="SwimAnimationOverrideStorage">-1</int64>
+          <int64 name="SwimIdleAnimationOverrideStorage">-1</int64>
+          <BinaryString name="Tags"></BinaryString>
+          <int64 name="WalkAnimationOverrideStorage">-1</int64>
+          <int64 name="WaveEmoteOverride">-1</int64>
+        </Properties>
+      </Item>
+      <Item class="AvatarAccessoryRules" referent="6">
+        <Properties>
+          <string name="Name">AvatarAccessoryRules</string>
+          <token name="AccessoryMode">0</token>
+          <BinaryString name="AttributesSerialize"></BinaryString>
+          <int64 name="BackAccessoryOverrideStorage">-1</int64>
+          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+          <token name="CustomAccessoryMode">0</token>
+          <bool name="CustomBackAccessoryEnabled">false</bool>
+          <int64 name="CustomBackAccessoryId">0</int64>
+          <bool name="CustomFaceAccessoryEnabled">false</bool>
+          <int64 name="CustomFaceAccessoryId">0</int64>
+          <bool name="CustomFrontAccessoryEnabled">false</bool>
+          <int64 name="CustomFrontAccessoryId">0</int64>
+          <bool name="CustomHairAccessoryEnabled">false</bool>
+          <int64 name="CustomHairAccessoryId">0</int64>
+          <bool name="CustomHeadAccessoryEnabled">false</bool>
+          <int64 name="CustomHeadAccessoryId">0</int64>
+          <bool name="CustomNeckAccessoryEnabled">false</bool>
+          <int64 name="CustomNeckAccessoryId">0</int64>
+          <bool name="CustomShoulderAccessoryEnabled">false</bool>
+          <int64 name="CustomShoulderAccessoryId">0</int64>
+          <bool name="CustomWaistAccessoryEnabled">false</bool>
+          <int64 name="CustomWaistAccessoryId">0</int64>
+          <bool name="EnableEmissives">true</bool>
+          <bool name="EnableSound">true</bool>
+          <bool name="EnableSpawnEffects">true</bool>
+          <bool name="EnableVFX">true</bool>
+          <int64 name="FaceAccessoryOverrideStorage">-1</int64>
+          <int64 name="FrontAccessoryOverrideStorage">-1</int64>
+          <int64 name="HairAccessoryOverrideStorage">-1</int64>
+          <int64 name="HeadAccessoryOverrideStorage">-1</int64>
+          <Vector3 name="LimitBounds">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+          </Vector3>
+          <token name="LimitMethod">1</token>
+          <int64 name="NeckAccessoryOverrideStorage">-1</int64>
+          <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <int64 name="ShoulderAccessoryOverrideStorage">-1</int64>
+          <int64 name="SourceAssetId">-1</int64>
+          <BinaryString name="Tags"></BinaryString>
+          <int64 name="WaistAccessoryOverrideStorage">-1</int64>
+        </Properties>
+      </Item>
+      <Item class="AvatarClothingRules" referent="7">
+        <Properties>
+          <string name="Name">AvatarClothingRules</string>
+          <BinaryString name="AttributesSerialize"></BinaryString>
+          <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
+          <int64 name="ClassicPantsOverrideStorage">-1</int64>
+          <int64 name="ClassicShirtOverrideStorage">-1</int64>
+          <int64 name="ClassicTShirtOverrideStorage">-1</int64>
+          <token name="ClothingMode">0</token>
+          <bool name="CustomClassicPantsAccessoryEnabled">false</bool>
+          <int64 name="CustomClassicPantsAccessoryId">0</int64>
+          <bool name="CustomClassicShirtsAccessoryEnabled">false</bool>
+          <int64 name="CustomClassicShirtsAccessoryId">0</int64>
+          <bool name="CustomClassicTShirtsAccessoryEnabled">false</bool>
+          <int64 name="CustomClassicTShirtsAccessoryId">0</int64>
+          <token name="CustomClothingMode">0</token>
+          <bool name="CustomDressSkirtAccessoryEnabled">false</bool>
+          <int64 name="CustomDressSkirtAccessoryId">0</int64>
+          <bool name="CustomJacketAccessoryEnabled">false</bool>
+          <int64 name="CustomJacketAccessoryId">0</int64>
+          <bool name="CustomLeftShoesAccessoryEnabled">false</bool>
+          <int64 name="CustomLeftShoesAccessoryId">0</int64>
+          <bool name="CustomPantsAccessoryEnabled">false</bool>
+          <int64 name="CustomPantsAccessoryId">0</int64>
+          <bool name="CustomRightShoesAccessoryEnabled">false</bool>
+          <int64 name="CustomRightShoesAccessoryId">0</int64>
+          <bool name="CustomShirtAccessoryEnabled">false</bool>
+          <int64 name="CustomShirtAccessoryId">0</int64>
+          <bool name="CustomShortsAccessoryEnabled">false</bool>
+          <int64 name="CustomShortsAccessoryId">0</int64>
+          <bool name="CustomSweaterAccessoryEnabled">false</bool>
+          <int64 name="CustomSweaterAccessoryId">0</int64>
+          <bool name="CustomTShirtAccessoryEnabled">false</bool>
+          <int64 name="CustomTShirtAccessoryId">0</int64>
+          <int64 name="DressSkirtAccessoryOverrideStorage">-1</int64>
+          <int64 name="JacketAccessoryOverrideStorage">-1</int64>
+          <int64 name="LeftShoeAccessoryOverrideStorage">-1</int64>
+          <Vector3 name="LimitBounds">
+            <X>0</X>
+            <Y>0</Y>
+            <Z>0</Z>
+          </Vector3>
+          <int64 name="PantsAccessoryOverrideStorage">-1</int64>
+          <int64 name="RightShoeAccessoryOverrideStorage">-1</int64>
+          <bool name="DefinesCapabilities">false</bool>
+          <BinaryString name="SerializedOverrides">
+          </BinaryString>
+          <int64 name="ShirtAccessoryOverrideStorage">-1</int64>
+          <int64 name="ShortsAccessoryOverrideStorage">-1</int64>
+          <int64 name="SourceAssetId">-1</int64>
+          <int64 name="SweaterAccessoryOverrideStorage">-1</int64>
+          <int64 name="TShirtAccessoryOverrideStorage">-1</int64>
+          <BinaryString name="Tags"></BinaryString>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

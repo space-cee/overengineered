@@ -1,3 +1,6 @@
+-- Unpublished local places cannot use private-server DataStores.
+if game.PlaceId == 0 then return end
+
 local TeleportService = game:GetService("TeleportService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
