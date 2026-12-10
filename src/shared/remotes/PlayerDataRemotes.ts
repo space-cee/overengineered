@@ -19,6 +19,7 @@ export type PlayerDataStorageRemotesSlots = {
 	readonly load: C2S2CRemoteFunction<PlayerLoadSlotRequest, LoadSlotResponse>;
 	readonly save: C2S2CRemoteFunction<PlayerSaveSlotRequest, SaveSlotResponse>;
 	readonly delete: C2S2CRemoteFunction<PlayerDeleteSlotRequest, Response>;
+	//Underengineered
 	readonly exportSlot: C2S2CRemoteFunction<PlayerExportSlotRequest, ExportSlotResponse>;
 	readonly importSlotValidate: C2S2CRemoteFunction<PlayerImportSlotValidateRequest, PlayerImportSlotValidateResponse>;
 	readonly importSlotExecute: C2S2CRemoteFunction<PlayerImportSlotExecuteRequest, PlayerImportSlotExecuteResponse>;
@@ -43,6 +44,7 @@ export namespace PlayerDataRemotes {
 			load: new C2S2CRemoteFunction(get("slots_load", "RemoteFunction")),
 			save: new C2S2CRemoteFunction(get("slots_save", "RemoteFunction")),
 			delete: new C2S2CRemoteFunction(get("slots_delete", "RemoteFunction")),
+			//Underengineered
 			exportSlot: new C2S2CRemoteFunction(get("slots_exportSlot", "RemoteFunction")),
 			importSlotValidate: new C2S2CRemoteFunction(get("slots_importSlotValidate", "RemoteFunction")),
 			importSlotExecute: new C2S2CRemoteFunction(get("slots_importSlotExecute", "RemoteFunction")),

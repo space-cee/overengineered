@@ -54,6 +54,7 @@ export class PlayerDataStorage {
 	}
 
 	private readonly _slotLoading = new ArgsSignal();
+	//Underengineered
 	adminTarget = false;
 	private readonly studioSourceLock = new Lock();
 	private studioUseSpaceCee: boolean | undefined;
@@ -196,6 +197,7 @@ export class PlayerDataStorage {
 
 		return response;
 	}
+	//Underengineered
 	exportPlayerSlot(req: PlayerExportSlotRequest) {
 		$log("Exporting slot " + req.slotIndex);
 

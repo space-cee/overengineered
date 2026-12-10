@@ -14,6 +14,7 @@ import type { ExternalError } from "server/database/ExternalDatabase";
 import type { PlayerDatabase } from "server/database/PlayerDatabase";
 import type { LatestSerializedBlocks } from "shared/building/BlocksSerializer";
 
+//Underengineered
 export type ExportError = "NotExportable" | "StillSyncing" | "Unreachable" | "Empty" | "NoVersion" | "NotSynced";
 export type ExportRead =
 	| { ok: true; value: LatestSerializedBlocks }
@@ -196,6 +197,7 @@ export class SlotDatabase {
 		const meta = metaUpdate(this.getMeta(userId));
 		return this.setMeta(userId, meta, external, useSpaceCee, debug);
 	}
+	//Underengineered
 	/**
 	 * The slot as the export system may use it, or why it can't be used.
 	 * Static mode takes the slot as it loads; reference mode needs the copy on this game's external db
@@ -226,7 +228,10 @@ export class SlotDatabase {
 		}
 		if (external.version === undefined) return { ok: false, error: "NoVersion" };
 
-		if (stored !== undefined && !Objects.deepEquals(BlocksSerializer.objectToJson(stored), BlocksSerializer.objectToJson(external))) {
+		if (
+			stored !== undefined &&
+			!Objects.deepEquals(BlocksSerializer.objectToJson(stored), BlocksSerializer.objectToJson(external))
+		) {
 			return { ok: false, error: "NotSynced" };
 		}
 

@@ -38,6 +38,7 @@ export namespace SharedBuilding {
 		return result;
 	}
 
+	//Underengineered
 	/** A copy of `config` with the wire on `connectionName` removed, as `BuildingPlot.logicDisconnect` does */
 	export function withLogicDisconnected(
 		config: PlacedBlockConfig | undefined,

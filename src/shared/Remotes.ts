@@ -122,6 +122,7 @@ declare global {
 		readonly index: number;
 		readonly useSpaceCee?: boolean;
 	};
+	//Underengineered
 	type PlayerExportSlotRequest = {
 		readonly mode: "reference" | "static";
 

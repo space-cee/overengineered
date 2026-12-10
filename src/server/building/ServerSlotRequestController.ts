@@ -19,6 +19,7 @@ import type { BuildingPlot } from "shared/building/BuildingPlot";
 import type { PlayerDataStorageRemotesSlots } from "shared/remotes/PlayerDataRemotes";
 
 // Active request per-player
+//Underengineered
 interface ImportRequest {
 	reqId: string;
 	blocks: LatestSerializedBlock[];
@@ -59,6 +60,7 @@ export interface SlotHistoryLoader {
 	) => LoadSlotResponse;
 }
 
+//Underengineered
 // Store a list of active requests, mapped to and 1 per player
 const pendingImportRequests = new Map<Player, ImportRequest>();
 // numbered when a validation starts: it yields, and only the newest may store its request
@@ -105,6 +107,7 @@ export class ServerSlotRequestController extends Component {
 			this.players.withStudioSlotSource(this.playerId, () => this.deleteSlot(arg)),
 		);
 
+		//Underengineered
 		slotRemotes.exportSlot.subscribe((p, args) => {
 			if (this.isRateLimited("exportSlot", 10, 60)) return { success: false, message: "Rate limited" };
 
@@ -253,6 +256,7 @@ export class ServerSlotRequestController extends Component {
 		return { success: true, isEmpty: dblocks === 0 };
 	}
 
+	//Underengineered
 	private exportSlot(player: Player, args: PlayerExportSlotRequest): ExportSlotResponse {
 		// Make sure the player sending the request is the owner
 		if (args.creatorId !== tostring(player.UserId)) {

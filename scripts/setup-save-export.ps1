@@ -1,3 +1,4 @@
+#Underengineered
 # One-off setup for save export codes: gives this game its signing key and prints the public key to share.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts/setup-save-export.ps1
