@@ -1,6 +1,6 @@
 //Underengineered
 import { Sha256 } from "@rbxts/crypto";
-import { ConfigService, HttpService, RunService, ServerScriptService } from "@rbxts/services";
+import { ConfigService, HttpService, RunService, ServerScriptService, ServerStorage } from "@rbxts/services";
 import { JSON } from "engine/shared/fixes/Json";
 import { BlocksSerializer, Filter } from "shared/building/BlocksSerializer";
 import Base85 from "shared/utils/Base85";
@@ -114,7 +114,7 @@ type GeneralSaveConfirmationPayload = {
 	};
 };
 
-// Values in Base64
+// Ed25519 keys are hex strings.
 type PublicKey = string;
 type PrivateKey = string;
 
@@ -136,14 +136,21 @@ const getGamePrivateKey = (): string | undefined => {
 			exportPriTokenResolved = true;
 			return token;
 		}
-		warn("studiotoken privatesavetoken not found");
+		// Outside the Rojo tree so connecting Studio doesn't replace the local signing key.
+		const localSigning = ServerStorage.FindFirstChild("StudioSaveSigning");
+		if (localSigning?.IsA("ModuleScript")) {
+			exportPriToken = require(localSigning) as string;
+			exportPriTokenResolved = true;
+			return exportPriToken;
+		}
+		if (game.GameId === 0) return undefined;
 	}
 
 	let token: string | undefined;
 	try {
 		token = ConfigService.GetConfigAsync().GetValue("PRIVATESAVETOKEN") as string | undefined;
 	} catch (err) {
-		error(`Could not read the write token: ${err}`);
+		error(`Could not read the save export signing key: ${err}`);
 	}
 
 	// set only after the yield, so a second caller during it reads the config too rather than an unset key
@@ -159,7 +166,7 @@ const getGamePublicKey = (): string | undefined => {
 
 	const privateKey = getGamePrivateKey();
 	exportPubTokenResolved = true;
-	if (privateKey?.size() !== 64) return undefined;
+	if (!typeIs(privateKey, "string") || privateKey.size() !== 64 || !privateKey.match("^%x+$")[0]) return undefined;
 
 	// Public key derived from private key
 	const privateKeyBuf = Cryptography.Utilities.Conversions.FromHex(privateKey);
@@ -504,8 +511,18 @@ export class DatabaseLoader {
 		}
 		const privateKey = getGamePrivateKey();
 		// make sure private key is valid
-		if (!privateKey) return { success: false, error: "Failed to get private key" };
-		if (privateKey.size() !== 64) return { success: false, error: "Invalid private key, inform the owner" };
+		if (!privateKey) {
+			const localPlace = RunService.IsStudio() && game.GameId === 0;
+			return {
+				success: false,
+				error: localPlace
+					? "Run setup-save-export.ps1 -LocalOnly and reassemble the place"
+					: "Failed to get private key",
+			};
+		}
+		if (!typeIs(privateKey, "string") || privateKey.size() !== 64 || !privateKey.match("^%x+$")[0]) {
+			return { success: false, error: "Invalid private key, inform the owner" };
+		}
 		const payload = producePayload(
 			owner,
 			args.whitelist,

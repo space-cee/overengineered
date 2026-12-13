@@ -15,10 +15,12 @@ local shared = require("./_shared")
 --------------------------------------------------------------------------------
 -- Configuration
 --------------------------------------------------------------------------------
+local omitSigning = table.find(process.args, "--no-studio-key") ~= nil
+local project = if process.args[1] == "--no-studio-key" then nil else process.args[1]
 local CONFIG = {
 	ManifestPath = "./lune/structure.json",
 	OutputPath = "place.rbxl",
-	RojoConfigPath = if process.args[1] == "--assets-only" then nil else (process.args[1] or "default.project.json"),
+	RojoConfigPath = if project == "--assets-only" then nil else (project or "default.project.json"),
 }
 
 -- Table for special containers
@@ -237,6 +239,9 @@ local function main(): boolean
 	local wrotePlace = shared.protectedCall(function()
 		if CONFIG.RojoConfigPath then
 			integrateRojoScripts(dataModel, CONFIG.RojoConfigPath, temporaryPath)
+			if not omitSigning and CONFIG.RojoConfigPath == "default.project.json" then
+				require("./_studioSigning")(dataModel)
+			end
 		end
 
 		print("Serializing the place...")

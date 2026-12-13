@@ -8,16 +8,27 @@ Note that the goal is *not to encrypt the data* itself, all builds can be access
 
 ## Setup
 
-Exports are signed with this game's Ed25519 **private key**, a 64-character hex string (32 random bytes). It is never stored in the repository:
+The live server reads `PRIVATESAVETOKEN` from Roblox ConfigService. This is the 32-byte Ed25519 seed encoded as 64 hexadecimal characters. Keep it private. Anyone who can read the config or the development place containing the key can sign exports for this game. Changing the key invalidates existing codes.
 
-- **Live servers** read it from the Roblox config value `PRIVATESAVETOKEN` (`ConfigService`), next to the existing `TOKEN`.
-- **Studio** reads `privatesavetoken` from the same hand-placed `ServerScriptService.TS.database.studiotoken` module that holds `writetoken`, falling back to `PRIVATESAVETOKEN`.
+### Windows Studio setup for the owner
 
-`scripts/setup-save-export.ps1` sets it up: it generates the key, publishes it as `PRIVATESAVETOKEN` through the Open Cloud configs API (an API key with `universe:read` and `universe:write`), and prints the public key to give to other trusted games. Run again, it keeps an existing key.
+From the repository root, run:
 
-Without a key, exporting fails ("Failed to get private key"); importing codes from other trusted games still works. Changing the key invalidates every code already issued. Anyone holding the key can forge codes for this game, so treat it like `TOKEN`.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-save-export.ps1 -LocalOnly
+npm run build
+lune run assemble
+```
 
-Generate one with, for example, `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+The first command creates or reuses a Windows user-protected key at `%LOCALAPPDATA%\OverEngineered\no2-noe-v1.dpapi`. It prints the public key and writes only that public key to the ignored `.studio-save-export` marker. Keep a secure backup before moving computers. The protected file depends on your Windows account. If the game already has a live key, restore the original signing setup before enabling this on another machine.
+
+Open the new `place.rbxl` in Studio. With the marker present, assembly adds a readable copy of the signing key to `ServerStorage.StudioSaveSigning`, outside Rojo's synced folders. Keep this file and its autosaves private. Do not put credentials into the tracked `src/server/database/studiotoken.json`. A manually configured Studio token still takes precedence.
+
+### Preparing for live use
+
+1. Send only the displayed public key to FtRookie for the `no2/noe` entry. A static export is a good first test because the recipient can verify and load it without fetching your slot.
+2. When ready, review all pending Roblox config drafts. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-save-export.ps1 -Publish` to deploy the same key. It asks for the universe ID and an Open Cloud API key with `universe:read` and `universe:write`. It refuses to replace a different published key. Confirming deployment publishes all pending config changes. Limit config access to trusted collaborators.
+3. Before sharing or publishing a place, save your local edits and close Studio. Run `lune run assemble --no-studio-key` and reopen the rebuilt file. Check that `ServerStorage.StudioSaveSigning` is absent. Use a normal assembly afterward to resume local testing.
 
 This game's id is `UNIQUE_GAME_ID = "no2/noe"` in `ExternalDatabaseLoader.ts`; it is signed into every code and must never change. `TRUSTED_GAMES` lists the games whose codes are accepted, each with its database `url` and, optionally, its public key:
 

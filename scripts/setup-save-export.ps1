@@ -1,58 +1,86 @@
 #Underengineered
-# One-off setup for save export codes: gives this game its signing key and prints the public key to share.
-#
-#   powershell -ExecutionPolicy Bypass -File scripts/setup-save-export.ps1
-#
-# Needs Node (already required by the project) and an Open Cloud API key with universe:read and universe:write
-# for this experience (Creator Dashboard > Open Cloud > API Keys). Safe to run again: an existing key is kept,
-# because replacing it would invalidate every code already issued.
-
+# -LocalOnly prepares this checkout for Studio. -Publish is a separate, explicit live config operation.
+[CmdletBinding(DefaultParameterSetName = "Local")]
+param(
+    [Parameter(ParameterSetName = "Local")][switch]$LocalOnly,
+    [Parameter(ParameterSetName = "Live", Mandatory = $true)][switch]$Publish
+)
 $ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+$marker = Join-Path $root ".studio-save-export"
+$directory = Join-Path $env:LOCALAPPDATA "OverEngineered"
+$keyPath = Join-Path $directory "no2-noe-v1.dpapi"
 
-$universeId = Read-Host "Universe ID (Creator Dashboard > experience menu > Copy Universe ID)"
+function Get-PublicKey([string]$Seed) {
+    if ($Seed -cnotmatch '^[0-9a-fA-F]{64}$') { throw "Invalid Ed25519 seed." }
+    # Keep the seed off command lines and out of the node process environment.
+    $derive = @'
+let s='';
+process.stdin.on('data',d=>s+=d).on('end',()=>{
+    const c=require('node:crypto');
+    const key=c.createPrivateKey({key:Buffer.concat([Buffer.from('302e020100300506032b657004220420','hex'),Buffer.from(s.trim(),'hex')]),format:'der',type:'pkcs8'});
+    const pub=c.createPublicKey(key);
+    const msg=Buffer.from('no2/noe save signing test');
+    if(!c.verify(null,msg,pub,c.sign(null,msg,key))) process.exit(1);
+    console.log(pub.export({format:'der',type:'spki'}).subarray(-32).toString('hex'));
+});
+'@
+    $result = $Seed | node -e ($derive)
+    if ($LASTEXITCODE -ne 0 -or $result -cnotmatch '^[0-9a-f]{64}$') { throw "Public key derivation failed." }
+    return $result
+}
+
+if (-not (Test-Path -LiteralPath $keyPath)) {
+    if ($Publish -or (Test-Path -LiteralPath $marker)) {
+        throw "Missing local signing key. Restore the original protected file before proceeding."
+    }
+    $null = [IO.Directory]::CreateDirectory($directory)
+    $bytes = New-Object byte[] 32
+    $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+    try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
+    $hex = [BitConverter]::ToString($bytes).Replace("-", "").ToLowerInvariant()
+    $protected = ConvertFrom-SecureString (ConvertTo-SecureString $hex -AsPlainText -Force)
+    $stream = [IO.File]::Open($keyPath, "CreateNew", "Write", "None")
+    try {
+        $ciphertext = [Text.Encoding]::ASCII.GetBytes($protected)
+        $stream.Write($ciphertext, 0, $ciphertext.Length)
+    } finally { $stream.Dispose() }
+}
+
+$secret = ConvertTo-SecureString ([IO.File]::ReadAllText($keyPath))
+$seed = [Net.NetworkCredential]::new("", $secret).Password
+$publicKey = Get-PublicKey $seed
+if ((Test-Path -LiteralPath $marker) -and [IO.File]::ReadAllText($marker).Trim() -cne $publicKey) {
+    throw "This checkout expects another signing key. No key was replaced."
+}
+Write-Host "no2/noe Ed25519 public key: $publicKey"
+if (-not $Publish) {
+    [IO.File]::WriteAllText($marker, $publicKey)
+    Write-Host "Local signing enabled. Keep place.rbxl private. No Roblox config was changed."
+    return
+}
+
+$universeId = Read-Host "Universe ID for no2/noe"
+if ($universeId -notmatch '^[1-9][0-9]*$') { throw "Invalid universe ID." }
 $secureKey = Read-Host "Open Cloud API key" -AsSecureString
-$apiKey = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey))
-
+$headers = @{ "x-api-key" = [Net.NetworkCredential]::new("", $secureKey).Password }
 $base = "https://apis.roblox.com/creator-configs-public-api/v1/configs/universes/$universeId/repositories/InExperienceConfig"
-$headers = @{ "x-api-key" = $apiKey }
 
 function Get-PublishedKey {
-	$config = Invoke-RestMethod -Method Get -Uri $base -Headers $headers
-	if ($config.entries -and $config.entries.PRIVATESAVETOKEN) { return [string]$config.entries.PRIVATESAVETOKEN }
-	return $null
+    $config = Invoke-RestMethod -Method Get -Uri $base -Headers $headers
+    return [string]$config.entries.PRIVATESAVETOKEN
 }
 
-$privateKey = Get-PublishedKey
-if ($privateKey) {
-	Write-Host "PRIVATESAVETOKEN is already set; keeping it."
-} else {
-	Write-Host "Publishing the config also publishes any other unpublished draft changes in this experience's configs."
-	if ((Read-Host "Continue? (y/n)") -ne "y") { exit 1 }
-
-	$bytes = New-Object byte[] 32
-	[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-	$privateKey = ($bytes | ForEach-Object { $_.ToString("x2") }) -join ""
-
-	$draft = Invoke-RestMethod -Method Patch -Uri "$base/draft" -Headers $headers -ContentType "application/json" `
-		-Body (@{ entries = @{ PRIVATESAVETOKEN = $privateKey } } | ConvertTo-Json -Compress)
-	$publish = @{ draftHash = $draft.draftHash; message = "Save export signing key"; deploymentStrategy = "Immediate" }
-	Invoke-RestMethod -Method Post -Uri "$base/publish" -Headers $headers -ContentType "application/json" `
-		-Body ($publish | ConvertTo-Json -Compress) | Out-Null
-
-	# a key without universe:write can answer success without applying anything
-	if ((Get-PublishedKey) -ne $privateKey) { throw "The config did not change: check the API key has universe:write." }
-	Write-Host "PRIVATESAVETOKEN published."
+$existing = Get-PublishedKey
+if ($existing) {
+    if ($existing -ne $seed) { throw "Different live signing key found. Refusing to rotate it." }
+    Write-Host "The live key already matches."
+    return
 }
-
-if ($privateKey -notmatch "^[0-9a-fA-F]{64}$") { throw "PRIVATESAVETOKEN is not a 64-character hex string." }
-
-# Ed25519 public key of the 32-byte seed, as rbx-cryptography's EdDSA.PublicKey derives it; the seed goes over stdin
-$derive = 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=require("crypto");' +
-	'const k=c.createPrivateKey({key:Buffer.concat([Buffer.from("302e020100300506032b657004220420","hex"),Buffer.from(s.trim(),"hex")]),format:"der",type:"pkcs8"});' +
-	'console.log(c.createPublicKey(k).export({format:"der",type:"spki"}).subarray(12).toString("hex"))})'
-$publicKey = ($privateKey | node -e $derive).Trim()
-
-Write-Host ""
-Write-Host "Public key (not secret): $publicKey"
-Write-Host "Post it on the save export PR, or send it to FtRookie, so ftrookie/oe can accept no2/noe codes."
-try { Set-Clipboard -Value $publicKey; Write-Host "(copied to the clipboard)" } catch {}
+Write-Warning "Publishing config also deploys other unpublished config changes in this experience."
+if ((Read-Host "Publish PRIVATESAVETOKEN to universe $universeId now? (y/n)") -ne "y") { return }
+$draft = Invoke-RestMethod -Method Patch -Uri "$base/draft" -Headers $headers -ContentType "application/json" -Body (@{ entries = @{ PRIVATESAVETOKEN = $seed } } | ConvertTo-Json -Compress)
+$deployment = @{ draftHash = $draft.draftHash; message = "Save export signing key"; deploymentStrategy = "Immediate" }
+Invoke-RestMethod -Method Post -Uri "$base/publish" -Headers $headers -ContentType "application/json" -Body ($deployment | ConvertTo-Json -Compress) | Out-Null
+if ((Get-PublishedKey) -ne $seed) { throw "Could not confirm the live signing key." }
+Write-Host "Confirmed live key matches the local public key."

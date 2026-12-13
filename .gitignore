@@ -9,3 +9,8 @@ sourcemap.json
 /.luaurc
 /.vscode/tasks.json
 /CLAUDE.md
+/.studio-save-export
+*.rbxlx
+*.dpapi
+StudioSaveSigning.rbxm
+StudioSaveSigning.rbxmx
